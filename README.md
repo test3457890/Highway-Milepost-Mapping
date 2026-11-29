@@ -1,12 +1,12 @@
 # Highway Milepost Mapping
 
-Development preview 0.4.1. Independent transportation GIS research application; not affiliated with transportation agencies. Not for operational navigation or emergency dispatch.
+Development preview 0.4.2. Independent transportation GIS research application; not affiliated with transportation agencies. Not for operational navigation or emergency dispatch.
 
 ## Run
 
 The startup view shows geographic boundaries of all 51 jurisdictions with Alaska and Hawaii insets. Select a state and use Detailed road map to view roads. [Design and boundary sources](docs/map-design.md).
 
-`python -m http.server 8000`, then open http://localhost:8000/. Internet is needed for Leaflet, the basemap, and remote GIS services. Select a jurisdiction and layer, zoom in, and load the viewport. Click a result to inspect its source and original attributes. Federal route search supports all 51 jurisdictions, route type/number and optional measured milepoint. The optional GPS comparison uses only already loaded point records and straight-line distance; it does not identify your road or share your location with an agency.
+`python -m http.server 8000`, then open http://localhost:8000/. The national overview loads entirely from local repository assets. Internet is needed only when opening the detailed road map or querying agencies. Select a jurisdiction and layer, zoom in, and load the viewport. Click a result to inspect its source and original attributes. Federal route search supports all 51 jurisdictions, route type/number and optional measured milepoint. The optional GPS comparison uses only already loaded point records and straight-line distance; it does not identify your road or share your location with an agency.
 
 ## Coverage
 
