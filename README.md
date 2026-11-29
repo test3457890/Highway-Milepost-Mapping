@@ -1,6 +1,6 @@
 # Highway Milepost Mapping
 
-Development preview 0.3.2. Independent transportation GIS research application; not affiliated with transportation agencies. Not for operational navigation or emergency dispatch.
+Development preview 0.4.0. Independent transportation GIS research application; not affiliated with transportation agencies. Not for operational navigation or emergency dispatch.
 
 ## Run
 
@@ -11,7 +11,7 @@ Development preview 0.3.2. Independent transportation GIS research application; 
 - 51/51 federal HPMS query configurations; 42/51 distinct state point adapters configured; remaining state adapters not integrated.
 - [All 51 jurisdiction sources and research gaps](docs/national-source-registry.md). Federal ranges are measured planning data, not roadside sign locations. State sources vary in date, coverage and sign status.
 - `npm test`: deterministic fixtures. `npm run validate:live`: real metadata and sample queries, writes live-validation.json and fails on errors. A passing sample is not complete coverage or field accuracy validation. Local DNS blocked live checks during this update.
-- No offline nationwide basemap or bulk redistribution: agency terms and an offline-capable tile provider must be reviewed first. No automatic uploads of GPS or emergency dispatch. Copy reference information only after checking the displayed data.
+- [Offline viewer](offline.html): open the standalone HTML file locally and import permitted WGS84 GeoJSON points or road lines with source and date. No external requests, basemap, or routing. [Browser verification](docs/offline-verification.md). Nationwide downloadable government-data and tile packs are not supplied; agency terms and offline tile provider must be reviewed first. No automatic uploads of GPS or emergency dispatch. Copy reference information only after checking the displayed data.
 - To publish: in GitHub Settings > Pages, choose Deploy from a branch, main, / (root), then verify the deployment and test all layers. Pages has not been enabled or verified by this update.
 
 [Original feature proposal](docs/feature-proposal.txt).
