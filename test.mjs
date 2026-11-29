@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {sources,jurisdictions,queryParams,normalizePoint,matches} from './data.js';
 assert.equal(jurisdictions.length,51);
 assert.equal(new Set(jurisdictions.map(x=>x[0])).size,51);
-assert.equal(sources.length,42);
+assert.equal(sources.length,48);
 for(const s of sources){
  const p=normalizePoint(s,{attributes:{[s.oid||'OBJECTID']:1,[s.route]:'I-17',[s.marker]:0},geometry:{x:-112,y:34}});
  assert.equal(p.marker,'0');assert.equal(p.route,'I-17');assert.ok(matches(p,'i-17'));assert.ok(!matches(p,'US-99'));
@@ -11,7 +11,7 @@ for(const s of sources){
  const q=queryParams(s,{west:-113,south:33,east:-111,north:35},500);
  assert.equal(q.get('outSR'),'4326');assert.equal(q.get('resultOffset'),'500');assert.equal(q.get('where'),s.where);
 }
-console.log('Fixture tests passed for 42 adapters; no live service requests were made.');
+console.log('Fixture tests passed for 48 agency-source configurations; no live service requests were made.');
 
 import {stateRegistry,federalSource,normalizeSegment} from './national.js';
 assert.equal(stateRegistry.length,51);assert.equal(new Set(stateRegistry.map(s=>s.fips)).size,51);
@@ -27,3 +27,10 @@ assert.throws(()=>routeQuery('ALL','2','17 OR 1=1',''));assert.throws(()=>routeQ
 const oh=sources.find(s=>s.state==='OH');assert.equal(normalizePoints(oh,{attributes:{OBJECTID:1,NLF_ID:'IR',MILEPOST:0},geometry:{points:[[-81,40],[-82,41],[999,40]]}}).length,2);
 const mockPoint={state:'AZ',route:'I-17',marker:'270',kind:'fixture',source:'https://example.test',lat:34,lon:-112};assert.ok(shareText(mockPoint).includes('not my verified location'));assert.equal(nearestLoaded([mockPoint],34,-112).meters,0);assert.equal(nearestLoaded([],34,-112),null);assert.equal(nearestLoaded([mockPoint],99,-112),null);
 console.log('Route lookup, multi-point, and local comparison fixtures passed.');
+
+import {referenceSource,pointSourceCount,communityQuery,normalizeCommunity,resolveInventoryMetadata,pointRecords,viewportParams} from './point-adapters.js';
+assert.equal(pointSourceCount,51);for(const [code] of jurisdictions)assert.equal(referenceSource(code).state,code);
+const bounds={south:38.8,west:-77.1,north:39,east:-76.9},cs=referenceSource('DC');assert.equal(cs.community,true);assert.ok(communityQuery('DC',bounds).includes('US-DC'));assert.throws(()=>communityQuery('AZ',bounds));assert.throws(()=>communityQuery('DC',{...bounds,north:45}));const node={type:'node',id:12,lat:38.9,lon:-77,tags:{highway:'milestone',distance:'2.4 mi',ref:'2.4'}};const cp=normalizeCommunity(cs,node,bounds);assert.equal(cp.marker,'2.4 mi');assert.equal(cp.community,true);assert.equal(cp.source,'https://www.openstreetmap.org/node/12');assert.equal(cp.route,'Route not established');assert.equal(normalizeCommunity(cs,{...node,lat:40},bounds),null);assert.equal(normalizeCommunity(cs,{...node,tags:{}},bounds),null);
+const wi=referenceSource('WI'),item={title:'Mile Markers',type:'Feature Service',url:'https://services1.arcgis.com/Example/arcgis/rest/services/Mile_Markers/FeatureServer'};assert.ok(resolveInventoryMetadata(wi,item).endsWith('/0'));assert.throws(()=>resolveInventoryMetadata(wi,{...item,url:'https://example.test/a'}));assert.throws(()=>resolveInventoryMetadata(wi,item,{geometryType:'esriGeometryPolyline'}));const ws=resolveInventoryMetadata(wi,item,{geometryType:'esriGeometryPoint',capabilities:'Query',fields:[{name:'FID',type:'esriFieldTypeOID'},{name:'sign_rte'},{name:'mile_mrkr_dspl'}]});assert.equal(ws.oid,'FID');assert.equal(ws.marker,'mile_mrkr_dspl');assert.equal(ws.route,'sign_rte');
+const ok=referenceSource('OK'),ob={west:-98,south:35,east:-97,north:36};assert.equal(viewportParams(ok,ob).get('returnGeometry'),'false');assert.ok(viewportParams(ok,ob).get('where').includes('Latitude >= 35'));assert.equal(pointRecords(ok,{attributes:{OBJECTID:1,NLF_ID:'I-44',MileMarker:2,Latitude:35.5,Longitude:-97.5}},ob).length,1);assert.equal(pointRecords(ok,{attributes:{OBJECTID:1,NLF_ID:'I-44',MileMarker:2,Latitude:0,Longitude:0}},ob).length,0);
+console.log('51 jurisdiction point configurations; community, item resolver and turnpike coordinate fixtures passed.');

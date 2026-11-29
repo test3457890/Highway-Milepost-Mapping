@@ -138,6 +138,28 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "DE",
+    "name": "Delaware",
+    "authority": "DelDOT / FirstMap",
+    "url": "https://enterprise.firstmaptest.delaware.gov/arcgis/rest/services/Transportation/DE_Assets/MapServer/6",
+    "route": "ROUTE",
+    "marker": "LEGEND_TEXT",
+    "fields": "OBJECTID,ROUTE,LEGEND_TEXT,ROAD,MUTCD,MUTCD_DESC,SIGN_FACING,UPDT",
+    "where": "1=1",
+    "kind": "Experimental test-environment milemarker sign layer; production endpoint and currency not verified",
+    "oid": "OBJECTID",
+    "review": "https://enterprise.firstmaptest.delaware.gov/arcgis/rest/services/Transportation/DE_Assets/MapServer/layers",
+    "geometry": "point",
+    "center": [
+      39.16,
+      -75.52
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "FL",
     "name": "Florida",
     "authority": "Florida DOT",
@@ -348,6 +370,28 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "MA",
+    "name": "Massachusetts",
+    "authority": "MassDOT / MassGIS (public republished copy)",
+    "url": "https://services7.arcgis.com/uFAr0LUPy14bDaLg/ArcGIS/rest/services/Agawam_Mileposts_070826/FeatureServer/0",
+    "route": "ROUTE_ID",
+    "marker": "MILE_POINT",
+    "fields": "FID,ROUTE_ID,MILE_POINT,MEASURE,TOWN,ZIP,LABEL",
+    "where": "1=1",
+    "kind": "Public mirror with statewide extent of official sign dataset (2016); completeness and authorization of mirror not independently established",
+    "oid": "FID",
+    "review": "https://www.mass.gov/info-details/massgis-data-highway-mile-markers",
+    "geometry": "point",
+    "center": [
+      42.36,
+      -71.06
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "MD",
     "name": "Maryland",
     "authority": "Maryland DOT SHA",
@@ -495,6 +539,28 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "NE",
+    "name": "Nebraska",
+    "authority": "Nebraska DOT / State GIS",
+    "url": "https://giscat.ne.gov/Enterprise/rest/services/Highway_Mile_Markers/FeatureServer/0",
+    "route": "RouteID",
+    "marker": "RefPost",
+    "fields": "OBJECTID,RouteID,RefPost,LogMile",
+    "where": "1=1",
+    "kind": "State reference posts; log mileage is a separate field; direct layer request timed out during research",
+    "oid": "OBJECTID",
+    "review": "https://giscat.ne.gov/Enterprise/rest/services/Highway_Mile_Markers/FeatureServer/layers",
+    "geometry": "point",
+    "center": [
+      40.81,
+      -96.68
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "NH",
     "name": "New Hampshire",
     "authority": "New Hampshire DOT",
@@ -621,6 +687,29 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "OK",
+    "name": "Oklahoma",
+    "authority": "Oklahoma Turnpike Authority / PIKEPASS",
+    "url": "https://map.pikepass.com/arcgis/rest/services/Mile_Markers/FeatureServer/1",
+    "route": "NLF_ID",
+    "marker": "MileMarker",
+    "fields": "OBJECTID,NLF_ID,MileMarker,TURNPIKE_ID,Source,Latitude,Longitude,Mile_10",
+    "where": "1=1",
+    "kind": "Partial turnpike network only; use published latitude and longitude attributes because source CRS is unspecified",
+    "oid": "OBJECTID",
+    "review": "https://map.pikepass.com/arcgis/rest/services/Mile_Markers/FeatureServer/1",
+    "geometry": "point",
+    "center": [
+      35.47,
+      -97.52
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "metadataReviewed": "2026-11-29",
+    "attributeCoordinates": true
+  },
+  {
     "state": "OR",
     "name": "Oregon",
     "authority": "Oregon Department of Forestry GIS",
@@ -657,6 +746,28 @@ export const sources = [
     "kind": "July 2026 interstate mile marker point dataset",
     "oid": "OBJECTID",
     "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "RI",
+    "name": "Rhode Island",
+    "authority": "Rhode Island DOT",
+    "url": "https://risegis.ri.gov/hosting/rest/services/RIDOT/Rhodeways/MapServer/2",
+    "route": "ROUTE",
+    "marker": "MILES",
+    "fields": "OBJECTID,ROUTE,MILES,DIRECTION,HIIS,MILEWHOLE,MILEOFFSET,FEET,MOUNTING,ID",
+    "where": "1=1",
+    "kind": "Published mile marker points with direction and mounting; sign status and currency not verified",
+    "oid": "OBJECTID",
+    "review": "https://risegis.ri.gov/hosting/rest/services/RIDOT/Rhodeways/MapServer/2",
+    "geometry": "point",
+    "center": [
+      41.82,
+      -71.41
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
     "metadataReviewed": "2026-11-29"
   },
   {
@@ -820,6 +931,29 @@ export const sources = [
     "zoom": 11,
     "minZoom": 10,
     "color": "#a65a16"
+  },
+  {
+    "state": "WI",
+    "name": "Wisconsin",
+    "authority": "Wisconsin DOT",
+    "url": "https://www.arcgis.com/home/item.html?id=a23132039c054ac8b8f334184ce6d6fc",
+    "route": "SIGN_RTE",
+    "marker": "MILE_MRKR_DSPL",
+    "fields": "OBJECTID,SIGN_RTE,MILE_MRKR_DSPL",
+    "where": "1=1",
+    "kind": "Official sign inventory; resolve service via item ID and validate point schema at runtime",
+    "oid": "OBJECTID",
+    "review": "https://www.arcgis.com/sharing/rest/content/items/a23132039c054ac8b8f334184ce6d6fc/info/metadata/metadata.xml?format=default&output=html",
+    "geometry": "point",
+    "center": [
+      43.07,
+      -89.4
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "metadataReviewed": "2026-11-29",
+    "itemId": "a23132039c054ac8b8f334184ce6d6fc"
   },
   {
     "state": "WV",
