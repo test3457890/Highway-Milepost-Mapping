@@ -1,0 +1,33 @@
+Dear Google Maps and Apple Maps Product Teams,
+
+
+I am writing as a resident of Prescott, Arizona, to suggest adding an optional highway milepost display during navigation. The goal is simple: let drivers quickly see the nearest highway mile marker without having to search through menus or read GPS coordinates.
+
+
+On rural highways such as I-17, I-40, SR 69, and SR 89, it can be difficult to describe exactly where you are, especially at night or during a roadside emergency. For example, the map could show "I-17 Northbound, near Milepost 270." That is information a driver could easily tell a 911 dispatcher, roadside assistance operator, or family member.
+
+
+Modern phones can already provide location information to 911, and I am not suggesting that mileposts replace GPS or emergency location sharing. This would simply add another easy-to-read location reference.
+
+
+Arizona already maintains highway milepost information through the Arizona Department of Transportation. Rather than creating a new national mile marker system, navigation providers could explore using existing state-maintained roadway data where it is accurate and available.
+
+
+I would like to suggest the following features:
+* An optional, unobtrusive display showing the highway number and nearest milepost during navigation.
+* Direction of travel, when it can be determined reliably, along with a simple way to view or share the location details.
+* A clear "approximate" label when a milepost is estimated rather than matched to a verified roadside marker, and no misleading readout when GPS or road matching is uncertain.
+* Availability on phone navigation screens and, if practical, on CarPlay and Android Auto, with an Arizona pilot as a possible starting point.
+
+
+I understand that highway data and milepost conventions differ between states, and physical roadside signs do not always match calculated road mileage exactly. Those are important accuracy considerations, but they seem worth evaluating rather than assuming the feature cannot be offered.
+
+
+Would your team consider reviewing this feature request? I would also appreciate knowing whether there are specific technical or data limitations that prevent it from being included today.
+
+
+Thank you for your time and consideration.
+
+
+Respectfully,
+[Personal signature and contact information omitted.]
