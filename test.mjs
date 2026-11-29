@@ -2,18 +2,28 @@ import assert from 'node:assert/strict';
 import {sources,jurisdictions,queryParams,normalizePoint,matches} from './data.js';
 assert.equal(jurisdictions.length,51);
 assert.equal(new Set(jurisdictions.map(x=>x[0])).size,51);
-assert.equal(sources.length,6);
+assert.equal(sources.length,27);
 for(const s of sources){
- const p=normalizePoint(s,{attributes:{OBJECTID:1,[s.route]:'I-17',[s.marker]:0},geometry:{x:-112,y:34}});
+ const p=normalizePoint(s,{attributes:{[s.oid||'OBJECTID']:1,[s.route]:'I-17',[s.marker]:0},geometry:{x:-112,y:34}});
  assert.equal(p.marker,'0');assert.equal(p.route,'I-17');assert.ok(matches(p,'i-17'));assert.ok(!matches(p,'US-99'));
- assert.equal(normalizePoint(s,{attributes:{OBJECTID:1},geometry:{x:-112,y:34}}),null);
- assert.equal(normalizePoint(s,{attributes:{OBJECTID:1,[s.route]:'I-17',[s.marker]:1},geometry:{x:999,y:34}}),null);
+ assert.equal(normalizePoint(s,{attributes:{[s.oid||'OBJECTID']:1},geometry:{x:-112,y:34}}),null);
+ assert.equal(normalizePoint(s,{attributes:{[s.oid||'OBJECTID']:1,[s.route]:'I-17',[s.marker]:1},geometry:{x:999,y:34}}),null);
  const q=queryParams(s,{west:-113,south:33,east:-111,north:35},500);
  assert.equal(q.get('outSR'),'4326');assert.equal(q.get('resultOffset'),'500');assert.equal(q.get('where'),s.where);
 }
-console.log('Fixture tests passed for six adapters; no live service requests were made.');
+console.log('Fixture tests passed for 27 adapters; no live service requests were made.');
 
 import {stateRegistry,federalSource,normalizeSegment} from './national.js';
 assert.equal(stateRegistry.length,51);assert.equal(new Set(stateRegistry.map(s=>s.fips)).size,51);
 for(const s of stateRegistry){const f=federalSource(s.code);assert.ok(f.where.startsWith('STATE_ID = '+s.fips+' '));assert.ok(s.portal.startsWith('https://'));const record={attributes:{OBJECTID:1,STATE_ID:s.fips,ROUTE_ID:'test',BEGIN_POINT:0,END_POINT:1},geometry:{paths:[[[-100,40],[-100.1,40.1]]]}};const p=normalizeSegment(f,record);assert.equal(p.marker,'0 to 1');assert.deepEqual(p.paths[0][0],[40,-100]);assert.equal(normalizeSegment(f,{...record,attributes:{...record.attributes,STATE_ID:99}}),null);}
 assert.throws(()=>federalSource('ZZ'));assert.throws(()=>federalSource('AZ','invalid'));console.log('51 federal configuration fixtures passed. No live service requests performed.');
+
+import {routeQuery,shareText,nearestLoaded} from './search.js';
+import {normalizePoints} from './data.js';
+assert.equal(new Set(sources.map(s=>s.state)).size,sources.length);
+assert.ok(routeQuery('ALL','2','17','270').get('where').includes('RouteNumber = 17'));
+assert.ok(routeQuery('AZ','2','17','270').get('where').includes('STATE_ID = 4'));
+assert.throws(()=>routeQuery('ALL','2','17 OR 1=1',''));assert.throws(()=>routeQuery('AZ','2','17','-1'));assert.throws(()=>routeQuery('AZ','5','17',''));
+const oh=sources.find(s=>s.state==='OH');assert.equal(normalizePoints(oh,{attributes:{OBJECTID:1,NLF_ID:'IR',MILEPOST:0},geometry:{points:[[-81,40],[-82,41],[999,40]]}}).length,2);
+const mockPoint={state:'AZ',route:'I-17',marker:'270',kind:'fixture',source:'https://example.test',lat:34,lon:-112};assert.ok(shareText(mockPoint).includes('not my verified location'));assert.equal(nearestLoaded([mockPoint],34,-112).meters,0);assert.equal(nearestLoaded([],34,-112),null);assert.equal(nearestLoaded([mockPoint],99,-112),null);
+console.log('Route lookup, multi-point, and local comparison fixtures passed.');

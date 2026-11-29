@@ -1,5 +1,47 @@
 export const sources = [
   {
+    "state": "AK",
+    "name": "Alaska",
+    "authority": "Alaska DOT&PF",
+    "url": "https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/8",
+    "route": "Milepost_Route",
+    "marker": "Milepost_Number",
+    "fields": "OBJECTID,Milepost_Route,Milepost_Number,MPT,Route_ID,Side,Collection_Year",
+    "where": "1=1",
+    "center": [
+      61.2,
+      -149.9
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Inventory reference points; sign status varies",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "AR",
+    "name": "Arkansas",
+    "authority": "Arkansas DOT",
+    "url": "https://gis.ardot.gov/referenced/rest/services/TPP_GISMapping/CORE_BASE_LAYERS/FeatureServer/8",
+    "route": "AH_RoadID",
+    "marker": "Mile",
+    "fields": "OBJECTID,AH_RoadID,Mile",
+    "where": "1=1",
+    "center": [
+      34.75,
+      -92.3
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Roadway milepoints; not confirmed physical signs",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "AZ",
     "name": "Arizona",
     "authority": "Arizona DOT",
@@ -18,22 +60,22 @@ export const sources = [
     "color": "#12634d"
   },
   {
-    "state": "UT",
-    "name": "Utah",
-    "authority": "Utah DOT",
-    "kind": "Physical reference post signs",
-    "url": "https://roads.udot.utah.gov/server/rest/services/Public/Physical_Location_of_Reference_Post_RP_Open_Data/MapServer/3",
-    "route": "ROUTE_ID",
-    "marker": "LEGEND_NUM",
-    "fields": "OBJECTID,ROUTE_ID,LEGEND_NUM,MEASURE,MUTCD_DESC",
+    "state": "CA",
+    "name": "California",
+    "authority": "Caltrans",
+    "kind": "County-based postmile (2020 dataset, not necessarily a sign)",
+    "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQMaint/CEPS/MapServer/10",
+    "route": "RouteS",
+    "marker": "PMc",
+    "fields": "OBJECTID,Route,RouteS,PMc,PM,County,PMPrefix,PMSuffix,Direction,AlignCode",
     "where": "1=1",
     "center": [
-      40.4,
-      -111.8
+      34.08,
+      -118.25
     ],
-    "zoom": 10,
-    "minZoom": 9,
-    "color": "#12634d"
+    "zoom": 13,
+    "minZoom": 13,
+    "color": "#a65a16"
   },
   {
     "state": "CO",
@@ -54,37 +96,472 @@ export const sources = [
     "color": "#a65a16"
   },
   {
-    "state": "CA",
-    "name": "California",
-    "authority": "Caltrans",
-    "kind": "County-based postmile (2020 dataset, not necessarily a sign)",
-    "url": "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQMaint/CEPS/MapServer/10",
-    "route": "RouteS",
-    "marker": "PMc",
-    "fields": "OBJECTID,Route,RouteS,PMc,PM,County,PMPrefix,PMSuffix,Direction,AlignCode",
+    "state": "CT",
+    "name": "Connecticut",
+    "authority": "Connecticut DOT",
+    "url": "https://gisportal.dot.ct.gov/server/rest/services/OpenData/CTDOT_LRS_Mileage_Guide/FeatureServer/0",
+    "route": "ROUTE_ID",
+    "marker": "BEGIN_POINT",
+    "fields": "OBJECTID,ROUTE_ID,BEGIN_POINT,DATM_TOWN,YEAR,PRI_SEC_STATUS",
     "where": "1=1",
     "center": [
-      34.08,
-      -118.25
+      41.76,
+      -72.68
+    ],
+    "zoom": 12,
+    "minZoom": 14,
+    "color": "#a65a16",
+    "kind": "LRS calculated milepoints (0.01 mile intervals)",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "FL",
+    "name": "Florida",
+    "authority": "Florida DOT",
+    "url": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/ArcGIS/rest/services/Mile_Markers_TDA/FeatureServer/0",
+    "route": "ROADWAY",
+    "marker": "MILEPOINT",
+    "fields": "OBJECTID,ROADWAY,MILEPOINT,ROAD_SIDE,BEGIN_POST,COUNTY,EFFDATE",
+    "where": "1=1",
+    "center": [
+      28.54,
+      -81.38
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Mapped inventory events representing signs",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "HI",
+    "name": "Hawaii",
+    "authority": "Hawaii DOT / State GIS",
+    "url": "https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/14",
+    "route": "route",
+    "marker": "mp",
+    "fields": "objectid,route,mp,island,direction,legend,surveyed",
+    "where": "1=1",
+    "center": [
+      21.31,
+      -157.86
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "2023 sign inventory; route mileage can differ from sign text",
+    "oid": "objectid",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "IA",
+    "name": "Iowa",
+    "authority": "Iowa DOT",
+    "url": "https://gis.iowadot.gov/rams/rest/services/PMIS/PMIS/MapServer/98",
+    "route": "ROUTE_ID",
+    "marker": "REFERENCE_POST_VALUE",
+    "fields": "OBJECTID,ROUTE_ID,REFERENCE_POST_VALUE,REFERENCE_POST_NAME,MEASURE,OPPOSITE_SIDE,VIRTUAL,EFFECTIVE_END_DATE",
+    "where": "1=1",
+    "center": [
+      41.59,
+      -93.62
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Reference posts including virtual points; not accumulated distance",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "ID",
+    "name": "Idaho",
+    "authority": "Idaho Transportation Department",
+    "url": "https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/MilePostLayers/FeatureServer/1",
+    "route": "RouteName",
+    "marker": "MilePostSigns",
+    "fields": "OBJECTID,RouteName,MilePostSigns,RID,MEAS,TravelDirection,MilePostType,EquationAhead,EquationBehind",
+    "where": "1=1",
+    "center": [
+      43.62,
+      -116.2
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "LRS sign events; preserve equation markers",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "IN",
+    "name": "Indiana",
+    "authority": "Indiana DOT",
+    "url": "https://gis.indot.in.gov/ro/rest/services/DOT/ReferencePosts/FeatureServer/0",
+    "route": "ROUTE_ID",
+    "marker": "POST_NAME",
+    "fields": "OBJECTID,ROUTE_ID,POST_NAME,MEASURE,RECORD_STATUS,TO_DATE",
+    "where": "1=1",
+    "center": [
+      39.77,
+      -86.16
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Interstate reference post names; historical inventory",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "KS",
+    "name": "Kansas",
+    "authority": "Kansas DOT",
+    "url": "https://kanplan.ksdot.gov/arcgis_web_adaptor/rest/services/Layers/KDOT_reference_post_markers/MapServer/0",
+    "route": "ReferencePostRoute",
+    "marker": "ReferencePost",
+    "fields": "OBJECTID,ReferencePostRoute,ReferencePost,RouteID,Measure,ReferenceDirection,ReferenceMarkerType,LRSToDate",
+    "where": "1=1",
+    "center": [
+      39.05,
+      -95.67
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Reference posts may differ from measured mileage",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "LA",
+    "name": "Louisiana",
+    "authority": "Louisiana DOTD",
+    "url": "https://maps.dotd.la.gov/road/rest/services/MilePoints/FeatureServer/0",
+    "route": "RouteID",
+    "marker": "POINT_M",
+    "fields": "OBJECTID,RouteID,POINT_M,FromDate,ToDate",
+    "where": "1=1",
+    "center": [
+      30.45,
+      -91.14
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Derived LRS milepoints, explicitly not sign locations",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "MI",
+    "name": "Michigan",
+    "authority": "Michigan DOT",
+    "url": "https://gisagomdot.state.mi.us/arcgis/rest/services/MDOT/MdotMileMarker/FeatureServer/0",
+    "route": "Route",
+    "marker": "MileNumber",
+    "fields": "OBJECTID,Route,MileNumber,Direction,PR,PRMP,Name",
+    "where": "1=1",
+    "center": [
+      42.73,
+      -84.55
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Mapped mile marker inventory",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "NC",
+    "name": "North Carolina",
+    "authority": "North Carolina DOT",
+    "url": "https://services.arcgis.com/NuWFvHYDMVmmxMeM/ArcGIS/rest/services/NCDOT_Mile_Markers_Published_View/FeatureServer/0",
+    "route": "RouteName",
+    "marker": "SignMP",
+    "fields": "OBJECTID,RouteName,SignMP,RouteID,RouteMP,RouteDirection,County,Location,EditDate",
+    "where": "1=1",
+    "center": [
+      35.78,
+      -78.64
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Published sign inventory",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "NH",
+    "name": "New Hampshire",
+    "authority": "New Hampshire DOT",
+    "url": "https://maps.dot.nh.gov/arcgis_server/rest/services/Highways/NHDOT_HIGHWAYS_Routes/FeatureServer/1",
+    "route": "ROUTE",
+    "marker": "MARKER_TEXT",
+    "fields": "OBJECTID,ROUTE,MARKER_TEXT,MARKER_NUM,MEAS,SRI,TOWN,COUNTY",
+    "where": "1=1",
+    "center": [
+      43.21,
+      -71.54
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Published marker inventory",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "NM",
+    "name": "New Mexico",
+    "authority": "New Mexico DOT",
+    "url": "https://services.arcgis.com/hOpd7wfnKm16p9D9/ArcGIS/rest/services/Mileposts/FeatureServer/0",
+    "route": "RouteID",
+    "marker": "Milepost",
+    "fields": "OBJECTID,RouteID,Milepost,Measure,Route_Milepost",
+    "where": "1=1",
+    "center": [
+      35.08,
+      -106.65
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "2013 sign collection; geometry and posted mileage may be stale",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "NV",
+    "name": "Nevada",
+    "authority": "Nevada DOT",
+    "url": "https://gis.dot.nv.gov/arcgis/rest/services/AgileAssets/MilePost_Panels/MapServer/0",
+    "route": "ROUTE_NAME",
+    "marker": "LEGEND",
+    "fields": "OBJECTID,ROUTE_NAME,LEGEND,POSTED_ROUTE,POSTED_COUNTY,POSTED_MILEAGE,DIRECTION,COLLECTION_DATE,Date_Retired",
+    "where": "1=1",
+    "center": [
+      39.16,
+      -119.77
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Milepost panel inventory; original 2013 collection, updates as needed",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "NY",
+    "name": "New York",
+    "authority": "New York State DOT",
+    "url": "https://gis.dot.ny.gov/hostingny/rest/services/Roadways/Roadway/FeatureServer/0",
+    "route": "ROUTE_ID",
+    "marker": "REFERENCE_MARKER_PANEL",
+    "fields": "OBJECTID,ROUTE_ID,REFERENCE_MARKER_PANEL,MEASURE,ROUTE_SEQUENCE_NUMBER,TO_DATE,Panel",
+    "where": "1=1",
+    "center": [
+      42.65,
+      -73.75
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Reference panel code; not ordinary mile number; agency terms apply",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "OH",
+    "name": "Ohio",
+    "authority": "Ohio DOT",
+    "url": "https://tims.dot.state.oh.us/ags/rest/services/Roadway_Information/State_Milepost/MapServer/0",
+    "route": "NLF_ID",
+    "marker": "MILEPOST",
+    "fields": "OBJECTID,NLF_ID,MILEPOST,ROUTE_CODE,COUNTY,PERP_YEAR",
+    "where": "1=1",
+    "center": [
+      39.96,
+      -83
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Calculated state milepost multipoints; not signs",
+    "oid": "OBJECTID",
+    "geometry": "multipoint",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "OR",
+    "name": "Oregon",
+    "authority": "Oregon Department of Forestry GIS",
+    "kind": "Published highway milepost points (sign status and vintage unverified)",
+    "url": "https://gis.odf.oregon.gov/ags1/rest/services/WebMercator/Transportation/MapServer/0",
+    "route": "HWY_NO",
+    "marker": "MP_MARKER",
+    "fields": "OBJECTID,HWY_NO,MP_MARKER,ODOTNAME,LRS,RT_NUM,HWY_RTE",
+    "where": "1=1",
+    "center": [
+      44.94,
+      -123.03
     ],
     "zoom": 13,
-    "minZoom": 13,
+    "minZoom": 12,
+    "color": "#a65a16"
+  },
+  {
+    "state": "PA",
+    "name": "Pennsylvania",
+    "authority": "Pennsylvania DOT via PASDA",
+    "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennDOT/MapServer/0",
+    "route": "ST_RT_NO",
+    "marker": "MILE_MARKE",
+    "fields": "OBJECTID,ST_RT_NO,MILE_MARKE,TY_CODE,SEG_NO,JURIS,GIS_UPDATE",
+    "where": "1=1",
+    "center": [
+      40.27,
+      -76.88
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "July 2026 interstate mile marker point dataset",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "TX",
+    "name": "Texas",
+    "authority": "Texas DOT",
+    "url": "https://services.arcgis.com/KTcxiTD9dsQw4r7Z/ArcGIS/rest/services/TxDOT_Mile_Markers/FeatureServer/0",
+    "route": "RTE_NM",
+    "marker": "MARKER",
+    "fields": "OBJECTID,RTE_NM,MARKER,RTE_PRFX,RTE_NBR,RTE_SFX",
+    "where": "1=1",
+    "center": [
+      30.27,
+      -97.74
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "2019 generated milepoints; not physical reference marker inventory",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "UT",
+    "name": "Utah",
+    "authority": "Utah DOT",
+    "kind": "Physical reference post signs",
+    "url": "https://roads.udot.utah.gov/server/rest/services/Public/Physical_Location_of_Reference_Post_RP_Open_Data/MapServer/3",
+    "route": "ROUTE_ID",
+    "marker": "LEGEND_NUM",
+    "fields": "OBJECTID,ROUTE_ID,LEGEND_NUM,MEASURE,MUTCD_DESC",
+    "where": "1=1",
+    "center": [
+      40.4,
+      -111.8
+    ],
+    "zoom": 10,
+    "minZoom": 9,
+    "color": "#12634d"
+  },
+  {
+    "state": "VA",
+    "name": "Virginia",
+    "authority": "Virginia DOT",
+    "url": "https://services.arcgis.com/p5v98VHDX9Atv3l7/arcgis/rest/services/Mile_Marker_Signs/FeatureServer/0",
+    "route": "HTRIS_DEF",
+    "marker": "SG_TEXT",
+    "fields": "OBJECTID,HTRIS_DEF,SG_TEXT,DIR,NUM_SG_VAL,CNTY_MP,D_DATE,RD_FUNCTIO",
+    "where": "1=1",
+    "center": [
+      37.54,
+      -77.44
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Physical sign inventory on interstates and primary routes",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "VT",
+    "name": "Vermont",
+    "authority": "Vermont Agency of Transportation",
+    "url": "https://maps.vtrans.vermont.gov/arcgis/rest/services/AMP/AMP_ReferenceLayers/FeatureServer/0",
+    "route": "TWN_LR",
+    "marker": "TWN_MM_Text",
+    "fields": "OBJECTID,TWN_LR,TWN_MM_Text",
+    "where": "1=1",
+    "center": [
+      44.26,
+      -72.58
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Town-based milepoint references; not confirmed physical signs",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "WA",
+    "name": "Washington",
+    "authority": "WSDOT",
+    "kind": "LRS-derived one-mile reference points, increasing direction (not physical signs)",
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/MilepostOneMileIncreasing/MapServer/0",
+    "route": "RouteID",
+    "marker": "SRMP",
+    "fields": "OBJECTID,RouteID,SRMP,ARM,Direction,StateRouteNumber,AheadBackInd,LRS_Date",
+    "where": "1=1",
+    "center": [
+      47.04,
+      -122.9
+    ],
+    "zoom": 11,
+    "minZoom": 10,
     "color": "#a65a16"
   }
-,
-{"state":"WA","name":"Washington","authority":"WSDOT","kind":"LRS-derived one-mile reference points, increasing direction (not physical signs)","url":"https://data.wsdot.wa.gov/arcgis/rest/services/Shared/MilepostOneMileIncreasing/MapServer/0","route":"RouteID","marker":"SRMP","fields":"OBJECTID,RouteID,SRMP,ARM,Direction,StateRouteNumber,AheadBackInd,LRS_Date","where":"1=1","center":[47.04,-122.9],"zoom":11,"minZoom":10,"color":"#a65a16"},
-{"state":"OR","name":"Oregon","authority":"Oregon Department of Forestry GIS","kind":"Published highway milepost points (sign status and vintage unverified)","url":"https://gis.odf.oregon.gov/ags1/rest/services/WebMercator/Transportation/MapServer/0","route":"HWY_NO","marker":"MP_MARKER","fields":"OBJECTID,HWY_NO,MP_MARKER,ODOTNAME,LRS,RT_NUM,HWY_RTE","where":"1=1","center":[44.94,-123.03],"zoom":13,"minZoom":12,"color":"#a65a16"}
 ];
 export const jurisdictions = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
 export function queryParams(s,b,offset=0){
-  return new URLSearchParams({f:'json',where:s.where,geometry:JSON.stringify({xmin:b.west,ymin:b.south,xmax:b.east,ymax:b.north,spatialReference:{wkid:4326}}),geometryType:'esriGeometryEnvelope',inSR:'4326',outSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:s.fields,returnGeometry:'true',returnZ:'false',returnM:'false',orderByFields:'OBJECTID ASC',resultOffset:String(offset),resultRecordCount:'500'});
+  return new URLSearchParams({f:'json',where:s.where,geometry:JSON.stringify({xmin:b.west,ymin:b.south,xmax:b.east,ymax:b.north,spatialReference:{wkid:4326}}),geometryType:'esriGeometryEnvelope',inSR:'4326',outSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:s.fields,returnGeometry:'true',returnZ:'false',returnM:'false',orderByFields:(s.oid||'OBJECTID')+' ASC',resultOffset:String(offset),resultRecordCount:'500'});
 }
-export function normalizePoint(s,f){
-  const a=f.attributes||{},g=f.geometry||{},lon=g.x,lat=g.y;
-  if(!Number.isFinite(lon)||!Number.isFinite(lat)||Math.abs(lon)>180||Math.abs(lat)>90||a[s.marker]==null||a[s.route]==null||a.OBJECTID==null)return null;
-  const extra={};for(const key of s.fields.split(','))if(!['OBJECTID',s.marker,s.route].includes(key))extra[key]=a[key]??null;
-  return {id:s.state+':'+a.OBJECTID,state:s.state,route:String(a[s.route]),marker:String(a[s.marker]),lon,lat,kind:s.kind,source:s.url,color:s.color,extra};
+export function normalizePoints(s,f){
+  const a=f.attributes||{},g=f.geometry||{},oid=s.oid||'OBJECTID';
+  if(a[s.marker]==null||String(a[s.marker]).trim()===''||a[s.route]==null||String(a[s.route]).trim()===''||a[oid]==null)return [];
+  const coords=s.geometry==='multipoint'&&Array.isArray(g.points)?g.points:[[g.x,g.y]];
+  const extra={};for(const key of s.fields.split(','))if(![oid,s.marker,s.route].includes(key))extra[key]=a[key]??null;
+  extra['Record ID']=a[oid];extra['Publisher']=s.authority;
+  return coords.flatMap((v,i)=>{const [lon,lat]=Array.isArray(v)?v:[];if(!Number.isFinite(lon)||!Number.isFinite(lat)||Math.abs(lon)>180||Math.abs(lat)>90)return [];return [{id:s.state+':'+a[oid]+':'+i,state:s.state,route:String(a[s.route]),marker:String(a[s.marker]),lon,lat,kind:s.kind,source:s.url,color:s.color,extra}];});
 }
+export function normalizePoint(s,f){return normalizePoints(s,f)[0]||null;}
 export function matches(p,q){
   return [p.route,p.marker,...Object.values(p.extra)].join(' ').toLowerCase().includes(q.trim().toLowerCase());
 }

@@ -1,75 +1,64 @@
-# Source registry and verification
+# National source registry and verification
 
-Reviewed November 29, 2026. Federal metadata and the FHWA state GIS directory were inspected. State portals below are directory references, not proof of a physical marker dataset. Individual portal availability, live service response and completeness remain unverified.
+Metadata review: November 29, 2026. A configured adapter means a state point or multipoint schema is mapped, not that the live service, accuracy, coverage or redistribution rights have been verified. Six initial adapters are retained from the earlier implementation. No new live HTTP query results were collected in this session. The federal layer is a separate planning snapshot, never a sign inventory.
 
-- [USDOT HPMS 2024 catalog](https://catalog.data.gov/dataset/highway-performance-monitoring-system-hpms-2024)
-- [HPMS national feature layer](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0)
-- [FHWA field manual: route and milepoint model](https://www.fhwa.dot.gov/Policyinformation/hpms/fieldmanual/page03.cfm)
-- [FHWA directory of state GIS portals](https://www.gis.fhwa.dot.gov/gis_practices.aspx)
-- [Census state codes](https://www.census.gov/library/reference/code-lists/ansi/ansi-codes-for-states.html)
+- [Federal HPMS layer](https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/HPMS_National_2024_FullJoin_FHWA/FeatureServer/0)
+- [FHWA field manual](https://www.fhwa.dot.gov/Policyinformation/hpms/fieldmanual/page03.cfm)
+- [FHWA state GIS directory](https://www.gis.fhwa.dot.gov/gis_practices.aspx)
+- [Census state FIPS codes](https://www.census.gov/library/reference/code-lists/ansi/ansi-codes-for-states.html)
 
-## Jurisdiction register
-
-| Jurisdiction | FIPS | Federal configuration | State GIS source | Point layer |
+| Jurisdiction | FIPS | State point adapter | Source and limitation | GIS catalog |
 |---|---:|---|---|---|
-| AL | 01 | Configured, live query unverified | [GIS portal](https://data-algeohub.opendata.arcgis.com/) | Not integrated |
-| AK | 02 | Configured, live query unverified | [GIS portal](https://data-soa-akdot.opendata.arcgis.com/) | Not integrated |
-| AZ | 04 | Configured, live query unverified | [GIS portal](https://azdot.gov/planning/gis) | Configured; live query unverified |
-| AR | 05 | Configured, live query unverified | [GIS portal](https://gis.ardot.gov/portal/home/index.html) | Not integrated |
-| CA | 06 | Configured, live query unverified | [GIS portal](https://gisdata-caltrans.opendata.arcgis.com/) | Configured; live query unverified |
-| CO | 08 | Configured, live query unverified | [GIS portal](https://data-cdot.opendata.arcgis.com/) | Configured; live query unverified |
-| CT | 09 | Configured, live query unverified | [GIS portal](https://connecticut-ctdot.opendata.arcgis.com/) | Not integrated |
-| DE | 10 | Configured, live query unverified | [GIS portal](https://deldot.gov/map/index.shtml) | Not integrated |
-| DC | 11 | Configured, live query unverified | [GIS portal](https://opendata.dc.gov/pages/roadway-centerlines) | Not integrated |
-| FL | 12 | Configured, live query unverified | [GIS portal](https://www.fdot.gov/gis) | Not integrated |
-| GA | 13 | Configured, live query unverified | [GIS portal](https://www.dot.ga.gov/GDOT/Pages/RoadTrafficData.aspx) | Not integrated |
-| HI | 15 | Configured, live query unverified | [GIS portal](https://geoportal.hawaii.gov/) | Not integrated |
-| ID | 16 | Configured, live query unverified | [GIS portal](https://data-iplan.opendata.arcgis.com/) | Not integrated |
-| IL | 17 | Configured, live query unverified | [GIS portal](https://gis-idot.opendata.arcgis.com/) | Not integrated |
-| IN | 18 | Configured, live query unverified | [GIS portal](https://www.indianamap.org/) | Not integrated |
-| IA | 19 | Configured, live query unverified | [GIS portal](https://data.iowadot.gov/) | Not integrated |
-| KS | 20 | Configured, live query unverified | [GIS portal](https://hub.kansasgis.org/) | Not integrated |
-| KY | 21 | Configured, live query unverified | [GIS portal](https://transportation.ky.gov/Planning/Pages/Roadway-Information-and-Data.aspx) | Not integrated |
-| LA | 22 | Configured, live query unverified | [GIS portal](https://data-ladotd.opendata.arcgis.com/) | Not integrated |
-| ME | 23 | Configured, live query unverified | [GIS portal](https://www.maine.gov/mdot/mapviewer/) | Not integrated |
-| MD | 24 | Configured, live query unverified | [GIS portal](https://data-maryland.opendata.arcgis.com/pages/mdot) | Not integrated |
-| MA | 25 | Configured, live query unverified | [GIS portal](https://geo-massdot.opendata.arcgis.com/) | Not integrated |
-| MI | 26 | Configured, live query unverified | [GIS portal](https://gis-mdot.opendata.arcgis.com/) | Not integrated |
-| MN | 27 | Configured, live query unverified | [GIS portal](https://gisdata.mn.gov/) | Not integrated |
-| MS | 28 | Configured, live query unverified | [GIS portal](https://opendata.gis.ms.gov/) | Not integrated |
-| MO | 29 | Configured, live query unverified | [GIS portal](https://www.modot.org/maps) | Not integrated |
-| MT | 30 | Configured, live query unverified | [GIS portal](https://gis-mdt.opendata.arcgis.com/) | Not integrated |
-| NE | 31 | Configured, live query unverified | [GIS portal](https://www.nebraskamap.gov/) | Not integrated |
-| NV | 32 | Configured, live query unverified | [GIS portal](https://geohub-ndot.hub.arcgis.com/) | Not integrated |
-| NH | 33 | Configured, live query unverified | [GIS portal](https://www.nhgeodata.unh.edu/) | Not integrated |
-| NJ | 34 | Configured, live query unverified | [GIS portal](https://njogis-newjersey.opendata.arcgis.com/) | Not integrated |
-| NM | 35 | Configured, live query unverified | [GIS portal](https://nmdot.maps.arcgis.com/home/index.html) | Not integrated |
-| NY | 36 | Configured, live query unverified | [GIS portal](https://data.gis.ny.gov/) | Not integrated |
-| NC | 37 | Configured, live query unverified | [GIS portal](https://connect.ncdot.gov/resources/gis/Pages/default.aspx) | Not integrated |
-| ND | 38 | Configured, live query unverified | [GIS portal](https://www.gis.nd.gov/) | Not integrated |
-| OH | 39 | Configured, live query unverified | [GIS portal](https://gis.dot.state.oh.us/tims/) | Not integrated |
-| OK | 40 | Configured, live query unverified | [GIS portal](https://gis-okdot.opendata.arcgis.com/) | Not integrated |
-| OR | 41 | Configured, live query unverified | [GIS portal](https://www.oregon.gov/odot/data/pages/transdata-portal.aspx) | Configured; live query unverified |
-| PA | 42 | Configured, live query unverified | [GIS portal](https://data-pennshare.opendata.arcgis.com/) | Not integrated |
-| RI | 44 | Configured, live query unverified | [GIS portal](https://www.rigis.org/) | Not integrated |
-| SC | 45 | Configured, live query unverified | [GIS portal](https://www.scdot.org/travel/travel-mappinggis.aspx) | Not integrated |
-| SD | 46 | Configured, live query unverified | [GIS portal](https://dot.sd.gov/transportation/highways/planning/gis) | Not integrated |
-| TN | 47 | Configured, live query unverified | [GIS portal](https://geodata.tn.gov/) | Not integrated |
-| TX | 48 | Configured, live query unverified | [GIS portal](https://gis-txdot.opendata.arcgis.com/) | Not integrated |
-| UT | 49 | Configured, live query unverified | [GIS portal](https://data-uplan.opendata.arcgis.com/) | Configured; live query unverified |
-| VT | 50 | Configured, live query unverified | [GIS portal](https://geodata.vermont.gov/) | Not integrated |
-| VA | 51 | Configured, live query unverified | [GIS portal](https://www.virginiaroads.org/) | Not integrated |
-| WA | 53 | Configured, live query unverified | [GIS portal](https://gisdata-wsdot.opendata.arcgis.com/) | Configured; live query unverified |
-| WV | 54 | Configured, live query unverified | [GIS portal](https://data-wvdot.opendata.arcgis.com/) | Not integrated |
-| WI | 55 | Configured, live query unverified | [GIS portal](https://wisdot.maps.arcgis.com/home/index.html) | Not integrated |
-| WY | 56 | Configured, live query unverified | [GIS portal](https://gis.wyoroad.info/) | Not integrated |
+| AL | 01 | Candidate; not integrated | [Research lead](https://services.arcgis.com/LZzQi3xDiclG6XvQ/ArcGIS/rest/services/ALDOT_Mile_Marker/FeatureServer): Official service located; public access/terms and fields not established. | [Catalog](https://data-algeohub.opendata.arcgis.com/) |
+| AK | 02 | Configured; live test pending | [Alaska DOT&PF](https://services.arcgis.com/r4A0V7UzH9fcLVvv/ArcGIS/rest/services/AKDOTPF_Route_Data/FeatureServer/8): Inventory reference points; sign status varies | [Catalog](https://data-soa-akdot.opendata.arcgis.com/) |
+| AZ | 04 | Configured; live test pending | [Arizona DOT](https://azgeo.az.gov/arcgis/rest/services/adot/Mileposts/MapServer/0): DOT reference markers (may include virtual markers) | [Catalog](https://azdot.gov/planning/gis) |
+| AR | 05 | Configured; live test pending | [Arkansas DOT](https://gis.ardot.gov/referenced/rest/services/TPP_GISMapping/CORE_BASE_LAYERS/FeatureServer/8): Roadway milepoints; not confirmed physical signs | [Catalog](https://gis.ardot.gov/portal/home/index.html) |
+| CA | 06 | Configured; live test pending | [Caltrans](https://caltrans-gis.dot.ca.gov/arcgis/rest/services/HQMaint/CEPS/MapServer/10): County-based postmile (2020 dataset, not necessarily a sign) | [Catalog](https://gisdata-caltrans.opendata.arcgis.com/) |
+| CO | 08 | Configured; live test pending | [Colorado DOT](https://dtdapps.codot.gov/server/rest/services/Webapps/open_data_sde/FeatureServer/19): LRS milepoint (not necessarily a sign) | [Catalog](https://data-cdot.opendata.arcgis.com/) |
+| CT | 09 | Configured; live test pending | [Connecticut DOT](https://gisportal.dot.ct.gov/server/rest/services/OpenData/CTDOT_LRS_Mileage_Guide/FeatureServer/0): LRS calculated milepoints (0.01 mile intervals) | [Catalog](https://connecticut-ctdot.opendata.arcgis.com/) |
+| DE | 10 | Candidate; not integrated | [Research lead](https://enterprise.firstmaptest.delaware.gov/arcgis/rest/services/Transportation/DE_Assets/MapServer/layers): Test-server milemarker layer; production endpoint unresolved. | [Catalog](https://deldot.gov/map/index.shtml) |
+| DC | 11 | Not integrated | No verified point dataset located in this review. | [Catalog](https://opendata.dc.gov/pages/roadway-centerlines) |
+| FL | 12 | Configured; live test pending | [Florida DOT](https://services1.arcgis.com/O1JpcwDW8sjYuddV/ArcGIS/rest/services/Mile_Markers_TDA/FeatureServer/0): Mapped inventory events representing signs | [Catalog](https://www.fdot.gov/gis) |
+| GA | 13 | Candidate; not integrated | [Research lead](https://rnhp.dot.ga.gov/hosting/rest/services/GDOT_ROUTE_NETWORK/MapServer): Route/milepoint service; no confirmed point layer. | [Catalog](https://www.dot.ga.gov/GDOT/Pages/RoadTrafficData.aspx) |
+| HI | 15 | Configured; live test pending | [Hawaii DOT / State GIS](https://geodata.hawaii.gov/arcgis/rest/services/Transportation/MapServer/14): 2023 sign inventory; route mileage can differ from sign text | [Catalog](https://geoportal.hawaii.gov/) |
+| ID | 16 | Configured; live test pending | [Idaho Transportation Department](https://gisp.itd.idaho.gov/server/rest/services/GDWarehouse/MilePostLayers/FeatureServer/1): LRS sign events; preserve equation markers | [Catalog](https://data-iplan.opendata.arcgis.com/) |
+| IL | 17 | Candidate; not integrated | [Research lead](https://gis1.dot.illinois.gov/arcgis/rest/services/TrafficSafety/cis_LocationTool2026/MapServer/1): Mile station layer; route identity and semantics need review. | [Catalog](https://gis-idot.opendata.arcgis.com/) |
+| IN | 18 | Configured; live test pending | [Indiana DOT](https://gis.indot.in.gov/ro/rest/services/DOT/ReferencePosts/FeatureServer/0): Interstate reference post names; historical inventory | [Catalog](https://www.indianamap.org/) |
+| IA | 19 | Configured; live test pending | [Iowa DOT](https://gis.iowadot.gov/rams/rest/services/PMIS/PMIS/MapServer/98): Reference posts including virtual points; not accumulated distance | [Catalog](https://data.iowadot.gov/) |
+| KS | 20 | Configured; live test pending | [Kansas DOT](https://kanplan.ksdot.gov/arcgis_web_adaptor/rest/services/Layers/KDOT_reference_post_markers/MapServer/0): Reference posts may differ from measured mileage | [Catalog](https://hub.kansasgis.org/) |
+| KY | 21 | Candidate; not integrated | [Research lead](https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/State_Road_Milepoints/FeatureServer): Candidate service; layer metadata unavailable. | [Catalog](https://transportation.ky.gov/Planning/Pages/Roadway-Information-and-Data.aspx) |
+| LA | 22 | Configured; live test pending | [Louisiana DOTD](https://maps.dotd.la.gov/road/rest/services/MilePoints/FeatureServer/0): Derived LRS milepoints, explicitly not sign locations | [Catalog](https://data-ladotd.opendata.arcgis.com/) |
+| ME | 23 | Not integrated | No verified point dataset located in this review. | [Catalog](https://www.maine.gov/mdot/mapviewer/) |
+| MD | 24 | Candidate; not integrated | [Research lead](https://maps.roads.maryland.gov/arcgis/rest/services/Milepoints/MilepointsVW_Maryland_MDOTSHA/FeatureServer/0): 2018 calibrated point dataset; field and vintage review pending. | [Catalog](https://data-maryland.opendata.arcgis.com/pages/mdot) |
+| MA | 25 | Candidate; not integrated | [Research lead](https://www.mass.gov/info-details/massgis-data-highway-mile-markers): Official downloadable dataset; authoritative REST endpoint not established. | [Catalog](https://geo-massdot.opendata.arcgis.com/) |
+| MI | 26 | Configured; live test pending | [Michigan DOT](https://gisagomdot.state.mi.us/arcgis/rest/services/MDOT/MdotMileMarker/FeatureServer/0): Mapped mile marker inventory | [Catalog](https://gis-mdot.opendata.arcgis.com/) |
+| MN | 27 | Candidate; not integrated | [Research lead](https://www.dot.state.mn.us/tda/docs/emma-metadata/reference-post.html): Official reference post metadata; direct statewide query endpoint unresolved. | [Catalog](https://gisdata.mn.gov/) |
+| MS | 28 | Not integrated | No verified point dataset located in this review. | [Catalog](https://opendata.gis.ms.gov/) |
+| MO | 29 | Candidate; not integrated | [Research lead](https://mapsonline.modot.mo.gov/arcgis/rest/services/BaseMap/EmergRefMkr/MapServer): Official emergency markers service; several layers and field mapping unresolved. | [Catalog](https://www.modot.org/maps) |
+| MT | 30 | Candidate; not integrated | [Research lead](https://app.mdt.mt.gov/arcgis/rest/services/ALTIS/BRP_RefMarkers/MapServer): Official reference markers service; layer fetch failed. | [Catalog](https://gis-mdt.opendata.arcgis.com/) |
+| NE | 31 | Candidate; not integrated | [Research lead](https://giscat.ne.gov/enterprise/rest/services/Highway_Mile_Markers/MapServer): State marker service; metadata timed out. | [Catalog](https://www.nebraskamap.gov/) |
+| NV | 32 | Configured; live test pending | [Nevada DOT](https://gis.dot.nv.gov/arcgis/rest/services/AgileAssets/MilePost_Panels/MapServer/0): Milepost panel inventory; original 2013 collection, updates as needed | [Catalog](https://geohub-ndot.hub.arcgis.com/) |
+| NH | 33 | Configured; live test pending | [New Hampshire DOT](https://maps.dot.nh.gov/arcgis_server/rest/services/Highways/NHDOT_HIGHWAYS_Routes/FeatureServer/1): Published marker inventory | [Catalog](https://www.nhgeodata.unh.edu/) |
+| NJ | 34 | Candidate; not integrated | [Research lead](https://services.arcgis.com/HggmsDF7UJsNN1FK/ArcGIS/rest/services/New_Jersey_Standard_Route_Id_And_Milepost/FeatureServer): State reference dataset; geometry and fields not confirmed. | [Catalog](https://njogis-newjersey.opendata.arcgis.com/) |
+| NM | 35 | Configured; live test pending | [New Mexico DOT](https://services.arcgis.com/hOpd7wfnKm16p9D9/ArcGIS/rest/services/Mileposts/FeatureServer/0): 2013 sign collection; geometry and posted mileage may be stale | [Catalog](https://nmdot.maps.arcgis.com/home/index.html) |
+| NY | 36 | Configured; live test pending | [New York State DOT](https://gis.dot.ny.gov/hostingny/rest/services/Roadways/Roadway/FeatureServer/0): Reference panel code; not ordinary mile number; agency terms apply | [Catalog](https://data.gis.ny.gov/) |
+| NC | 37 | Configured; live test pending | [North Carolina DOT](https://services.arcgis.com/NuWFvHYDMVmmxMeM/ArcGIS/rest/services/NCDOT_Mile_Markers_Published_View/FeatureServer/0): Published sign inventory | [Catalog](https://connect.ncdot.gov/resources/gis/Pages/default.aspx) |
+| ND | 38 | Candidate; not integrated | [Research lead](https://services1.arcgis.com/GOcSXpzwBHyk2nog/ArcGIS/rest/services/NDGISHUB_Road_Mile_Markers/FeatureServer): State reference points service; layer schema pending. | [Catalog](https://www.gis.nd.gov/) |
+| OH | 39 | Configured; live test pending | [Ohio DOT](https://tims.dot.state.oh.us/ags/rest/services/Roadway_Information/State_Milepost/MapServer/0): Calculated state milepost multipoints; not signs | [Catalog](https://gis.dot.state.oh.us/tims/) |
+| OK | 40 | Not integrated | No verified point dataset located in this review. | [Catalog](https://gis-okdot.opendata.arcgis.com/) |
+| OR | 41 | Configured; live test pending | [Oregon Department of Forestry GIS](https://gis.odf.oregon.gov/ags1/rest/services/WebMercator/Transportation/MapServer/0): Published highway milepost points (sign status and vintage unverified) | [Catalog](https://www.oregon.gov/odot/data/pages/transdata-portal.aspx) |
+| PA | 42 | Configured; live test pending | [Pennsylvania DOT via PASDA](https://mapservices.pasda.psu.edu/server/rest/services/pasda/PennDOT/MapServer/0): July 2026 interstate mile marker point dataset | [Catalog](https://data-pennshare.opendata.arcgis.com/) |
+| RI | 44 | Candidate; not integrated | [Research lead](https://risegis.ri.gov/gpserver/rest/services/RIDOT/MilePoint_ALRS_Public/MapServer/0): Service found; marker measure field not exposed in layer metadata. | [Catalog](https://www.rigis.org/) |
+| SC | 45 | Not integrated | No verified point dataset located in this review. | [Catalog](https://www.scdot.org/travel/travel-mappinggis.aspx) |
+| SD | 46 | Candidate; not integrated | [Research lead](https://www.arcgis.com/home/item.html?id=b3d49417fc764f4391cef869e97cb72c): Official reference marker inventory; endpoint/schema pending. | [Catalog](https://dot.sd.gov/transportation/highways/planning/gis) |
+| TN | 47 | Candidate; not integrated | [Research lead](https://tspatial.tdot.tn.gov/arcgis/rest/services/Smartway/Milepost/MapServer/0): Static interstate marker layer; query operation not advertised. | [Catalog](https://geodata.tn.gov/) |
+| TX | 48 | Configured; live test pending | [Texas DOT](https://services.arcgis.com/KTcxiTD9dsQw4r7Z/ArcGIS/rest/services/TxDOT_Mile_Markers/FeatureServer/0): 2019 generated milepoints; not physical reference marker inventory | [Catalog](https://gis-txdot.opendata.arcgis.com/) |
+| UT | 49 | Configured; live test pending | [Utah DOT](https://roads.udot.utah.gov/server/rest/services/Public/Physical_Location_of_Reference_Post_RP_Open_Data/MapServer/3): Physical reference post signs | [Catalog](https://data-uplan.opendata.arcgis.com/) |
+| VT | 50 | Configured; live test pending | [Vermont Agency of Transportation](https://maps.vtrans.vermont.gov/arcgis/rest/services/AMP/AMP_ReferenceLayers/FeatureServer/0): Town-based milepoint references; not confirmed physical signs | [Catalog](https://geodata.vermont.gov/) |
+| VA | 51 | Configured; live test pending | [Virginia DOT](https://services.arcgis.com/p5v98VHDX9Atv3l7/arcgis/rest/services/Mile_Marker_Signs/FeatureServer/0): Physical sign inventory on interstates and primary routes | [Catalog](https://www.virginiaroads.org/) |
+| WA | 53 | Configured; live test pending | [WSDOT](https://data.wsdot.wa.gov/arcgis/rest/services/Shared/MilepostOneMileIncreasing/MapServer/0): LRS-derived one-mile reference points, increasing direction (not physical signs) | [Catalog](https://gisdata-wsdot.opendata.arcgis.com/) |
+| WV | 54 | Candidate; not integrated | [Research lead](https://services2.arcgis.com/xLpB90lOmCXYDAWo/arcgis/rest/services/WVDOT_Mile_Markers/FeatureServer): Official sign inventory; layer metadata fetch failed. | [Catalog](https://data-wvdot.opendata.arcgis.com/) |
+| WI | 55 | Candidate; not integrated | [Research lead](https://www.arcgis.com/home/item.html?id=a23132039c054ac8b8f334184ce6d6fc&sublayer=0): WisDOT inventory item; service endpoint/schema pending. | [Catalog](https://wisdot.maps.arcgis.com/home/index.html) |
+| WY | 56 | Not integrated | No verified point dataset located in this review. | [Catalog](https://gis.wyoroad.info/) |
 
-## Additional point sources
-
-- [Washington: LRS-derived one-mile reference points, increasing direction (not physical signs)](https://data.wsdot.wa.gov/arcgis/rest/services/Shared/MilepostOneMileIncreasing/MapServer/0)
-- [Oregon: Published highway milepost points (sign status and vintage unverified)](https://gis.odf.oregon.gov/ags1/rest/services/WebMercator/Transportation/MapServer/0)
-
-- [TxDOT reference marker maps](https://www.txdot.gov/data-maps/reference-maps/reference-marker-maps.html) (research link only)
-- [Oregon GEOHub mileposts](https://geohub.oregon.gov/datasets/oregon-geo%3A%3Amileposts/explore) (research link only)
-
-See [initial source notes](data-sources.md) for the first four adapters. HPMS is a 2024 planning snapshot; not for operational navigation or dispatch. Do not infer physical sign positions from segment endpoints. No bulk redistribution; license and service terms must be reviewed before offline distribution.
+Federal measured-range configuration: 51/51. State point adapter configuration: 27/51. Some state datasets contain sign text, virtual points, reference codes, route measures, county resets, historic surveys, or interpolated locations. Do not equate them. The application does not generate physical sign positions.

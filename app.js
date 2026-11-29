@@ -1,12 +1,15 @@
-import { sources, jurisdictions, queryParams, normalizePoint, matches } from './data.js';
+import { sources, jurisdictions, queryParams, normalizePoint, normalizePoints, matches } from './data.js';
 
 import { stateRegistry, federalSource, normalizeSegment, nationalUrl } from './national.js';
+
+import {researchLeads} from './research.js';
+import {routeQuery,shareText,nearestLoaded} from './search.js';
 
 const $ = id => document.getElementById(id);
 const map = L.map('map', {preferCanvas:true}).setView([39.3,-98.4],4);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 const markers = L.layerGroup().addTo(map);
-let records=[], controller=null, revision=0;
+let records=[], controller=null, revision=0, selectedRecord=null;
 const status = message => { $('status').textContent=message; };
 const selected = () => $('mode').value==='federal' ? federalSource($('state').value,$('roadClass').value) : sources.find(s=>s.state===$('state').value);
 for (const [code,name] of jurisdictions) {
@@ -23,18 +26,20 @@ function setSource(move=true) {
   $('portal').href=state.portal; $('portal').textContent='State GIS catalog';
   $('roadClass').disabled=$('mode').value!=='federal';
   $('source').textContent=s ? s.authority+' · '+s.kind : 'State point adapter pending; switch to federal measured road segments.';
-  $('sourceLink').textContent=s?'Official source metadata':'';
-  if(s) $('sourceLink').href=s.url; else $('sourceLink').removeAttribute('href');
+  $('sourceLink').textContent=s?'Official source metadata':researchLeads[state.code]?'Research lead (not integrated)':'';
+  if(s) $('sourceLink').href=s.url; else if(researchLeads[state.code]) $('sourceLink').href=researchLeads[state.code][0]; else $('sourceLink').removeAttribute('href');
   $('load').disabled=!s;
   if(move) map.setView(s?s.center:state.center,s?s.zoom:12);
   status(s?'Zoom to an area of interest, then load visible references.':'State point coverage pending. Federal layer is configured for this jurisdiction.');
 }
 function showDetail(p) {
+  selectedRecord=p;
   const box=$('detail');box.replaceChildren();
   for(const [label,value] of Object.entries({Jurisdiction:p.state,Route:p.route,Reference:p.marker,Type:p.kind,...(p.paths?{}:{Latitude:p.lat.toFixed(6),Longitude:p.lon.toFixed(6)}),...p.extra})){
     const row=document.createElement('p');row.textContent=label+': '+String(value??'Not provided');box.append(row);
   }
   const link=document.createElement('a');link.href=p.source;link.textContent='Source metadata';link.target='_blank';link.rel='noopener noreferrer';box.append(link);
+  const btn=document.createElement('button');btn.type='button';btn.textContent='Copy reference information';btn.onclick=async()=>{try{await navigator.clipboard.writeText(shareText(p));status('Reference copied; not a verified user location.');}catch{status('Clipboard unavailable. Copy the displayed reference manually.');}};box.append(btn);
 }
 function draw(){
   markers.clearLayers();
@@ -63,7 +68,7 @@ async function load(){
       const body=await response.json();
       if(body.error)throw Error(body.error.message||'Service returned an error');
       if(!Array.isArray(body.features))throw Error('Unexpected response');
-      for(const f of body.features){const p=s.line?normalizeSegment(s,f):normalizePoint(s,f);if(p)found.set(p.id,p);}
+      for(const f of body.features){const points=s.line?[normalizeSegment(s,f)].filter(Boolean):normalizePoints(s,f);for(const p of points)found.set(p.id,p);}
       more=body.exceededTransferLimit===true||body.features.length===500;
       if(!more||body.features.length===0)break;
     }
@@ -82,3 +87,16 @@ $('filter').addEventListener('input',()=>status(draw()+' of '+records.length+' l
 map.on('movestart',()=>{revision++;controller?.abort();});
 map.on('moveend',()=>{status('Map moved. Existing markers represent the last loaded area. Use Load visible area to refresh.');});
 setSource();
+$('routeSearch').addEventListener('submit',async e=>{
+ e.preventDefault();let q;try{q=routeQuery($('searchScope').value==='all'?'ALL':$('state').value,$('signing').value,$('routeNumber').value,$('milepoint').value);}catch(err){status(err.message);return;}
+ controller?.abort();controller=new AbortController();const signal=controller.signal;const run=++revision;records=[];markers.clearLayers();$('detail').textContent='Select a result.';status('Searching national HPMS planning records…');
+ try{const res=await fetch(nationalUrl+'/query?'+q,{signal,credentials:'omit'});if(!res.ok)throw Error('HTTP '+res.status);const body=await res.json();if(body.error||!Array.isArray(body.features))throw Error(body.error?.message||'Unexpected response');if(run!==revision)return;
+ records=body.features.flatMap(f=>{const st=stateRegistry.find(s=>s.fips===f.attributes?.STATE_ID);const p=st?normalizeSegment(federalSource(st.code,'all'),f):null;return p?[p]:[];});$('filter').value='';const n=draw();resultNote=' Federal measured ranges, not sign locations.'+(body.exceededTransferLimit||body.features.length>=500?' Results limited to 500; narrow the search.':'');status(n+' road segments found.'+resultNote);
+ if(records.length){const group=L.featureGroup(markers.getLayers());const bounds=group.getBounds();if(bounds.isValid())map.fitBounds(bounds,{maxZoom:13});status(n+' road segments found.'+resultNote);}
+ }catch(err){if(run===revision&&!signal.aborted)status('Search unavailable: '+err.message);}
+});
+$('nearby').addEventListener('click',()=>{
+ if(!navigator.geolocation){status('Device location unavailable.');return;}
+ if(!records.some(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon))){status('Load state point records first.');return;}
+ navigator.geolocation.getCurrentPosition(pos=>{const p=nearestLoaded(records,pos.coords.latitude,pos.coords.longitude);if(!p){status('No loaded point records.');return;}showDetail(p.point);status('Nearest loaded point by straight-line distance: '+Math.round(p.meters)+' m; GPS accuracy '+Math.round(pos.coords.accuracy)+' m. Not route-matched or suitable for emergency navigation.');},err=>status('Location unavailable: '+err.message),{enableHighAccuracy:false,timeout:10000,maximumAge:0});
+});
