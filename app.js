@@ -6,9 +6,14 @@ import {researchLeads} from './research.js';
 import {routeQuery,shareText,nearestLoaded} from './search.js';
 
 const $ = id => document.getElementById(id);
-const map = L.map('map', {preferCanvas:true}).setView([39.3,-98.4],4);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-const markers = L.layerGroup().addTo(map);
+const map=globalThis.L?L.map('map',{preferCanvas:true}).setView([39.3,-98.4],4):null;
+const markers=map?L.layerGroup().addTo(map):null;
+if(map)L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).on('tileerror',()=>{$('mapConnection').textContent='Road tiles unavailable';}).addTo(map);
+function refreshOverview(){for(const el of document.querySelectorAll('[data-state]'))el.classList.toggle('is-selected',el.dataset.state===$('state').value);}
+function showRoadMap(move=true){if(!map){status('Detailed map library unavailable. National overview and offline viewer remain usable.');return false;}const hidden=$('map').hidden;$('overview').hidden=true;$('map').hidden=false;$('viewTitle').textContent='Detailed road map';$('mapConnection').textContent='OpenStreetMap / government data on request';$('mapNote').textContent='Zoom or pan, then load visible references. Records are not a verified sign inventory.';map.invalidateSize({pan:false});if(hidden&&move){const s=selected(),r=stateRegistry.find(x=>x.code===$('state').value);map.setView(s?.center??r.center,Math.max(s?.zoom??12,s?.minZoom??11),{animate:false});}return true;}
+function showOverview(){revision++;controller?.abort();$('overview').hidden=false;$('map').hidden=true;$('viewTitle').textContent='United States / National overview';$('mapConnection').textContent='Local boundaries · '+records.length+' records retained';$('mapNote').textContent='Select a state to inspect its source. Open the detailed road map to load highway records. Shading indicates configuration, not verified sign coverage.';refreshOverview();status('National overview. Select a jurisdiction to inspect its source.');}
+function refreshTable(shown){$('recordCount').textContent=shown.length+' records'+(shown.length>100?' / first 100 listed':'');const body=$('recordRows');body.replaceChildren();if(!shown.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='No live records loaded.';tr.append(td);body.append(tr);return;}for(const p of shown.slice(0,100)){const tr=document.createElement('tr');for(const value of [p.state,p.route,p.marker,p.paths?'Federal range':'State point']){const td=document.createElement('td');td.textContent=value;tr.append(td);}const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.textContent='Open';b.onclick=()=>showDetail(p);td.append(b);tr.append(td);body.append(tr);}}
+
 let records=[], controller=null, revision=0, selectedRecord=null;
 const status = message => { $('status').textContent=message; };
 const selected = () => $('mode').value==='federal' ? federalSource($('state').value,$('roadClass').value) : sources.find(s=>s.state===$('state').value);
@@ -19,21 +24,22 @@ for (const [code,name] of jurisdictions) {
 }
 $('state').value='AZ';
 function setSource(move=true) {
-  revision++; controller?.abort(); records=[]; markers.clearLayers(); $('filter').value='';
+  revision++; controller?.abort(); records=[]; selectedRecord=null; markers?.clearLayers(); $('filter').value=''; refreshTable([]);
   $('detail').textContent='Select a marker on the map.';
   const s=selected();
   const state=stateRegistry.find(x=>x.code===$('state').value);
+  $('stateName').textContent=jurisdictions.find(x=>x[0]===state.code)[1]; refreshOverview();
   $('portal').href=state.portal; $('portal').textContent='State GIS catalog';
   $('roadClass').disabled=$('mode').value!=='federal';
   $('source').textContent=s ? s.authority+' · '+s.kind : 'State point adapter pending; switch to federal measured road segments.';
   $('sourceLink').textContent=s?'Official source metadata':researchLeads[state.code]?'Research lead (not integrated)':'';
   if(s) $('sourceLink').href=s.url; else if(researchLeads[state.code]) $('sourceLink').href=researchLeads[state.code][0]; else $('sourceLink').removeAttribute('href');
   $('load').disabled=!s;
-  if(move) map.setView(s?s.center:state.center,s?s.zoom:12);
-  status(s?'Zoom to an area of interest, then load visible references.':'State point coverage pending. Federal layer is configured for this jurisdiction.');
+  if(move&&map&&!$('map').hidden) map.setView(s?s.center:state.center,Math.max(s?.zoom??12,s?.minZoom??11),{animate:false});
+  status(s?'Source selected. Open the road map or load visible references.':'State point coverage pending. Federal layer is configured for this jurisdiction.');
 }
 function showDetail(p) {
-  selectedRecord=p;
+  selectedRecord=p; if(document.documentElement.dataset.mode==='essential'){$('mode-select').value='professional';document.documentElement.dataset.mode='professional';}document.documentElement.dataset.inspector='visible';
   const box=$('detail');box.replaceChildren();
   for(const [label,value] of Object.entries({Jurisdiction:p.state,Route:p.route,Reference:p.marker,Type:p.kind,...(p.paths?{}:{Latitude:p.lat.toFixed(6),Longitude:p.lon.toFixed(6)}),...p.extra})){
     const row=document.createElement('p');row.textContent=label+': '+String(value??'Not provided');box.append(row);
@@ -42,8 +48,8 @@ function showDetail(p) {
   const btn=document.createElement('button');btn.type='button';btn.textContent='Copy reference information';btn.onclick=async()=>{try{await navigator.clipboard.writeText(shareText(p));status('Reference copied; not a verified user location.');}catch{status('Clipboard unavailable. Copy the displayed reference manually.');}};box.append(btn);
 }
 function draw(){
-  markers.clearLayers();
-  const shown=records.filter(p=>matches(p,$('filter').value));
+  markers?.clearLayers();
+  const shown=records.filter(p=>matches(p,$('filter').value));refreshTable(shown);if(!markers)return shown.length;
   for(const p of shown){
     const layer=p.paths?L.polyline(p.paths,{color:p.color,weight:4,opacity:.85}):L.circleMarker([p.lat,p.lon],{radius:5,color:p.color,fillColor:p.color,fillOpacity:.82,weight:1});
     const label=document.createElement('span');label.textContent=p.route+' / '+p.marker;
@@ -53,10 +59,10 @@ function draw(){
 }
 let resultNote='';
 async function load(){
-  const s=selected();if(!s)return;
+  const s=selected();if(!s||!showRoadMap())return;
   if(map.getZoom()<s.minZoom){status('Zoom in to at least level '+s.minZoom+' before requesting '+s.name+' data.');return;}
   controller?.abort();controller=new AbortController();const signal=controller.signal;
-  const run=++revision;records=[];markers.clearLayers();$('detail').textContent='Select a marker on the map.';
+  const run=++revision;records=[];markers?.clearLayers();refreshTable([]);$('detail').textContent='Select a marker on the map.';
   status('Requesting visible references from '+s.authority+'…');
   const bounds=map.getBounds();let more=false;
   try{
@@ -82,14 +88,16 @@ $('state').addEventListener('change',()=>setSource());
 $('mode').addEventListener('change',()=>setSource());
 $('roadClass').addEventListener('change',()=>setSource(false));
 $('load').addEventListener('click',load);
-$('national').addEventListener('click',()=>{revision++;controller?.abort();records=[];markers.clearLayers();$('detail').textContent='Select a marker on the map.';map.setView([39.3,-98.4],4);status('National basemap. Select any jurisdiction and zoom in to load its references.');});
+$('national').addEventListener('click',showOverview);
+$('street').addEventListener('click',()=>{if(showRoadMap())status('Road map open. Load visible references to query the selected agency.');});
 $('filter').addEventListener('input',()=>status(draw()+' of '+records.length+' loaded references shown.'+resultNote));
-map.on('movestart',()=>{revision++;controller?.abort();});
-map.on('moveend',()=>{status('Map moved. Existing markers represent the last loaded area. Use Load visible area to refresh.');});
-setSource();
+map?.on('movestart',()=>{revision++;controller?.abort();});
+map?.on('moveend',()=>{status('Map moved. Existing markers represent the last loaded area. Use Load visible area to refresh.');});
+setSource(false);
+for(const el of document.querySelectorAll('[data-state]')){const choose=()=>{$('state').value=el.dataset.state;setSource(false);};el.addEventListener('click',choose);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});}
 $('routeSearch').addEventListener('submit',async e=>{
- e.preventDefault();let q;try{q=routeQuery($('searchScope').value==='all'?'ALL':$('state').value,$('signing').value,$('routeNumber').value,$('milepoint').value);}catch(err){status(err.message);return;}
- controller?.abort();controller=new AbortController();const signal=controller.signal;const run=++revision;records=[];markers.clearLayers();$('detail').textContent='Select a result.';status('Searching national HPMS planning records…');
+ e.preventDefault();let q;try{q=routeQuery($('searchScope').value==='all'?'ALL':$('state').value,$('signing').value,$('routeNumber').value,$('milepoint').value);}catch(err){status(err.message);return;}if(!showRoadMap(false))return;
+ controller?.abort();controller=new AbortController();const signal=controller.signal;const run=++revision;records=[];markers?.clearLayers();refreshTable([]);$('detail').textContent='Select a result.';status('Searching national HPMS planning records…');
  try{const res=await fetch(nationalUrl+'/query?'+q,{signal,credentials:'omit'});if(!res.ok)throw Error('HTTP '+res.status);const body=await res.json();if(body.error||!Array.isArray(body.features))throw Error(body.error?.message||'Unexpected response');if(run!==revision)return;
  records=body.features.flatMap(f=>{const st=stateRegistry.find(s=>s.fips===f.attributes?.STATE_ID);const p=st?normalizeSegment(federalSource(st.code,'all'),f):null;return p?[p]:[];});$('filter').value='';const n=draw();resultNote=' Federal measured ranges, not sign locations.'+(body.exceededTransferLimit||body.features.length>=500?' Results limited to 500; narrow the search.':'');status(n+' road segments found.'+resultNote);
  if(records.length){const group=L.featureGroup(markers.getLayers());const bounds=group.getBounds();if(bounds.isValid())map.fitBounds(bounds,{maxZoom:13});status(n+' road segments found.'+resultNote);}
@@ -100,3 +108,9 @@ $('nearby').addEventListener('click',()=>{
  if(!records.some(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon))){status('Load state point records first.');return;}
  navigator.geolocation.getCurrentPosition(pos=>{const p=nearestLoaded(records,pos.coords.latitude,pos.coords.longitude);if(!p){status('No loaded point records.');return;}showDetail(p.point);status('Nearest loaded point by straight-line distance: '+Math.round(p.meters)+' m; GPS accuracy '+Math.round(pos.coords.accuracy)+' m. Not route-matched or suitable for emergency navigation.');},err=>status('Location unavailable: '+err.message),{enableHighAccuracy:false,timeout:10000,maximumAge:0});
 });
+
+for(const el of document.querySelectorAll('[data-action]'))el.addEventListener('click',()=>{$(el.dataset.action).click();el.closest('details')?.removeAttribute('open');});
+$('theme-select').addEventListener('change',()=>{document.documentElement.dataset.theme=$('theme-select').value;});
+$('mode-select').addEventListener('change',()=>{document.documentElement.dataset.mode=$('mode-select').value;document.documentElement.dataset.inspector='visible';if(map&&!$('map').hidden)map.invalidateSize({pan:false});});
+$('toggle-inspector').addEventListener('click',()=>{const root=document.documentElement;if(root.dataset.mode==='essential'){root.dataset.mode='professional';$('mode-select').value='professional';root.dataset.inspector='visible';}else root.dataset.inspector=root.dataset.inspector==='hidden'?'visible':'hidden';if(map&&!$('map').hidden)map.invalidateSize({pan:false});$('toggle-inspector').closest('details').removeAttribute('open');});
+document.addEventListener('click',e=>{for(const m of document.querySelectorAll('.menu[open]'))if(!m.contains(e.target))m.removeAttribute('open');});document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const m of document.querySelectorAll('.menu[open]'))m.removeAttribute('open');});
