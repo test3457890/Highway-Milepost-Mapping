@@ -21,6 +21,27 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "AL",
+    "name": "Alabama",
+    "authority": "Alabama DOT",
+    "url": "https://aldotgis.dot.state.al.us/pubgis2/rest/services/Roads/Milemarker/MapServer/0",
+    "route": "RouteId",
+    "marker": "Milepost",
+    "fields": "OBJECTID,RouteId,Milepost,Measure,FromDate,ToDate",
+    "where": "1=1",
+    "center": [
+      32.4,
+      -86.3
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "State milemarker events; physical status and dates require review",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "AR",
     "name": "Arkansas",
     "authority": "Arkansas DOT",
@@ -201,6 +222,27 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "IL",
+    "name": "Illinois",
+    "authority": "Illinois DOT",
+    "url": "https://gis1.dot.illinois.gov/arcgis/rest/services/TrafficSafety/cis_LocationTool2026/MapServer/1",
+    "route": "FullRoute",
+    "marker": "MILE_STATI",
+    "fields": "OBJECTID,FullRoute,MILE_STATI,COUNTY,ROUTE,DYN_M_STAT",
+    "where": "1=1",
+    "center": [
+      39.8,
+      -89.65
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Mile-station points; county and route codes, not verified signs",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "IN",
     "name": "Indiana",
     "authority": "Indiana DOT",
@@ -243,6 +285,27 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "KY",
+    "name": "Kentucky",
+    "authority": "Kentucky Transportation Cabinet",
+    "url": "https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/Ky_State_Road_Mileposts_WGS84WM/MapServer/0",
+    "route": "LRS_ID",
+    "marker": "MILEPOINT",
+    "fields": "OBJECTID,LRS_ID,MILEPOINT,RTNAME,CO_NUMBER,EXTRACT_DT",
+    "where": "1=1",
+    "center": [
+      38.2,
+      -84.87
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Calculated tenth-mile points, not physical signs",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "LA",
     "name": "Louisiana",
     "authority": "Louisiana DOTD",
@@ -259,6 +322,27 @@ export const sources = [
     "minZoom": 11,
     "color": "#a65a16",
     "kind": "Derived LRS milepoints, explicitly not sign locations",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "MD",
+    "name": "Maryland",
+    "authority": "Maryland DOT SHA",
+    "url": "https://maps.roads.maryland.gov/arcgis/rest/services/Milepoints/MilepointsVW_Maryland_MDOTSHA/FeatureServer/0",
+    "route": "ROUTE_ID",
+    "marker": "STATE_MP",
+    "fields": "OBJECTID,ROUTE_ID,STATE_MP,COUNTY,ID_MP,ROAD_NAME,MP_DIRECTION",
+    "where": "1=1",
+    "center": [
+      38.98,
+      -76.49
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Calibrated tenth-mile points; historical data, not sign inventory",
     "oid": "OBJECTID",
     "geometry": "point",
     "metadataReviewed": "2026-11-29"
@@ -285,6 +369,48 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "MN",
+    "name": "Minnesota",
+    "authority": "Minnesota DOT",
+    "url": "https://dotapp9.dot.state.mn.us/egis12/rest/services/OLM/mndot_geodetic_agol_basemap_lyrs/MapServer/1",
+    "route": "ROUTE_ID",
+    "marker": "REFERENCE_POST",
+    "fields": "OBJECTID,ROUTE_ID,REFERENCE_POST,STATUS,MEASURE,OFFSET",
+    "where": "1=1",
+    "center": [
+      44.95,
+      -93.1
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Reference posts, physical or theoretical; endpoint returned 502 on direct recheck",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "MT",
+    "name": "Montana",
+    "authority": "Montana DOT",
+    "url": "https://gis.mtmdt.us/server/rest/services/MDTGIS/Reference_Marker/FeatureServer/0",
+    "route": "ROUTE_ID",
+    "marker": "REFERENCE_MARKER",
+    "fields": "OBJECTID,ROUTE_ID,REFERENCE_MARKER,MEASURE,DATA_SOURCE,DATA_YEAR",
+    "where": "1=1",
+    "center": [
+      46.59,
+      -112.04
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Physical or virtual reference markers; not all are signs",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "NC",
     "name": "North Carolina",
     "authority": "North Carolina DOT",
@@ -306,6 +432,27 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "ND",
+    "name": "North Dakota",
+    "authority": "North Dakota GIS Hub / DOT",
+    "url": "https://services1.arcgis.com/GOcSXpzwBHyk2nog/ArcGIS/rest/services/NDGISHUB_Road_Mile_Markers/FeatureServer/0",
+    "route": "ROUTEID",
+    "marker": "REF_PT_NUM",
+    "fields": "OBJECTID,ROUTEID,REF_PT_NUM,MEASURE,HWY_DIR,DIRECTION,FROMDATE,TODATE",
+    "where": "1=1",
+    "center": [
+      46.81,
+      -100.78
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Road reference points including fractional and reassigned references",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "NH",
     "name": "New Hampshire",
     "authority": "New Hampshire DOT",
@@ -322,6 +469,27 @@ export const sources = [
     "minZoom": 11,
     "color": "#a65a16",
     "kind": "Published marker inventory",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "NJ",
+    "name": "New Jersey",
+    "authority": "New Jersey DOT",
+    "url": "https://services.arcgis.com/HggmsDF7UJsNN1FK/arcgis/rest/services/New_Jersey_Standard_Route_Id_And_Milepost/FeatureServer/0",
+    "route": "SRI",
+    "marker": "MP",
+    "fields": "OBJECTID,SRI,MP,SLD_NAME,ROUTE_SUBT",
+    "where": "1=1",
+    "center": [
+      40.22,
+      -74.75
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Calculated tenth-mile points; description references 2015 network",
     "oid": "OBJECTID",
     "geometry": "point",
     "metadataReviewed": "2026-11-29"
@@ -450,6 +618,48 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "SC",
+    "name": "South Carolina",
+    "authority": "South Carolina DOT",
+    "url": "https://gis.scdot.org/hosting/rest/services/Hosted/Mile_Markers/FeatureServer/0",
+    "route": "route",
+    "marker": "milepoint",
+    "fields": "objectid,route,milepoint,sign_text,road_direc,countyname,instal_dat",
+    "where": "1=1",
+    "center": [
+      34,
+      -81.03
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Sign inventory multipoints; sign text and measured milepoint retained separately",
+    "oid": "objectid",
+    "geometry": "multipoint",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "SD",
+    "name": "South Dakota",
+    "authority": "South Dakota DOT",
+    "url": "https://sdgis.sd.gov/dot/rest/services/TIM/DOT_MileageReferenceMarkers/FeatureServer/0",
+    "route": "hwy_join",
+    "marker": "mrm",
+    "fields": "OBJECTID,hwy_join,mrm,highway_mileage,direction,mrm_type_desc,county,date_updated",
+    "where": "1=1",
+    "center": [
+      44.37,
+      -100.35
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Reference identifiers are not highway mileages; separate highway_mileage retained",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "TX",
     "name": "Texas",
     "authority": "Texas DOT",
@@ -547,6 +757,48 @@ export const sources = [
     "zoom": 11,
     "minZoom": 10,
     "color": "#a65a16"
+  },
+  {
+    "state": "WV",
+    "name": "West Virginia",
+    "authority": "West Virginia DOT",
+    "url": "https://services2.arcgis.com/xLpB90lOmCXYDAWo/arcgis/rest/services/WVDOT_Mile_Markers/FeatureServer/0",
+    "route": "ROUTE_ID",
+    "marker": "TEXT_",
+    "fields": "OBJECTID,ROUTE_ID,TEXT_,BEG_MP,DIRECTION,COUNTY,MUTCDNAME",
+    "where": "1=1",
+    "center": [
+      38.35,
+      -81.63
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Historical sign inventory, described as 2015 and updated as needed; interstates and Appalachian corridors",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "WY",
+    "name": "Wyoming",
+    "authority": "Wyoming DOT via Wyoming DEQ",
+    "url": "https://gis.deq.wyo.gov/arcgis/rest/services/SPILLSVIEW/MapServer/1",
+    "route": "ROUTE",
+    "marker": "MP",
+    "fields": "OBJECTID,ROUTE,MP,MP_ID",
+    "where": "1=1",
+    "center": [
+      41.14,
+      -104.82
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "WYDOT multipoint layer; date and sign status undocumented",
+    "oid": "OBJECTID",
+    "geometry": "multipoint",
+    "metadataReviewed": "2026-11-29"
   }
 ];
 export const jurisdictions = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];

@@ -6,5 +6,5 @@
     "test": "node test.mjs",
     "validate:live": "node validate-live.mjs"
   },
-  "version": "0.3.0"
+  "version": "0.3.1"
 }

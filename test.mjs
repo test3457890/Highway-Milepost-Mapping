@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {sources,jurisdictions,queryParams,normalizePoint,matches} from './data.js';
 assert.equal(jurisdictions.length,51);
 assert.equal(new Set(jurisdictions.map(x=>x[0])).size,51);
-assert.equal(sources.length,27);
+assert.equal(sources.length,39);
 for(const s of sources){
  const p=normalizePoint(s,{attributes:{[s.oid||'OBJECTID']:1,[s.route]:'I-17',[s.marker]:0},geometry:{x:-112,y:34}});
  assert.equal(p.marker,'0');assert.equal(p.route,'I-17');assert.ok(matches(p,'i-17'));assert.ok(!matches(p,'US-99'));
@@ -11,7 +11,7 @@ for(const s of sources){
  const q=queryParams(s,{west:-113,south:33,east:-111,north:35},500);
  assert.equal(q.get('outSR'),'4326');assert.equal(q.get('resultOffset'),'500');assert.equal(q.get('where'),s.where);
 }
-console.log('Fixture tests passed for 27 adapters; no live service requests were made.');
+console.log('Fixture tests passed for 39 adapters; no live service requests were made.');
 
 import {stateRegistry,federalSource,normalizeSegment} from './national.js';
 assert.equal(stateRegistry.length,51);assert.equal(new Set(stateRegistry.map(s=>s.fips)).size,51);
