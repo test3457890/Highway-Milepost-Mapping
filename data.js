@@ -159,6 +159,27 @@ export const sources = [
     "metadataReviewed": "2026-11-29"
   },
   {
+    "state": "GA",
+    "name": "Georgia",
+    "authority": "Georgia DOT",
+    "url": "https://rnhp.dot.ga.gov/hosting/rest/services/FCRS/MapServer/7",
+    "route": "ROUTE_ID",
+    "marker": "REFPOSTNUM",
+    "fields": "OBJECTID,ROUTE_ID,REFPOSTNUM,MILEPOINT,COUNTY,FIELD_ESTABLISH_DATE,LRS_RETIRE_DATE",
+    "where": "REFPOSTNUM IS NOT NULL",
+    "center": [
+      33.75,
+      -84.39
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Reference post numbers; measured milepoint retained separately",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
     "state": "HI",
     "name": "Hawaii",
     "authority": "Hawaii DOT / State GIS",
@@ -386,6 +407,27 @@ export const sources = [
     "color": "#a65a16",
     "kind": "Reference posts, physical or theoretical; endpoint returned 502 on direct recheck",
     "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "MO",
+    "name": "Missouri",
+    "authority": "Missouri DOT",
+    "url": "https://mapsonline.modot.mo.gov/arcgis/rest/services/BaseMap/EmergRefMkr/MapServer/6",
+    "route": "TRAVELWAY_NAME",
+    "marker": "SIGN_NUM_LOG",
+    "fields": "OBJECT_ID,TRAVELWAY_NAME,SIGN_NUM_LOG,SIGN_TEXT_LOG,LOG,CNTY_LOG,DIRECTION,COUNTY_NAME,LAST_CHANGED_DATE,DEACTIVATION_DATE",
+    "where": "SIGN_NUM_LOG IS NOT NULL",
+    "center": [
+      38.58,
+      -92.17
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "Emergency reference marker layer; numeric sign log distinct from measured mileage; scope and active status require live review",
+    "oid": "OBJECT_ID",
     "geometry": "point",
     "metadataReviewed": "2026-11-29"
   },
@@ -655,6 +697,27 @@ export const sources = [
     "minZoom": 11,
     "color": "#a65a16",
     "kind": "Reference identifiers are not highway mileages; separate highway_mileage retained",
+    "oid": "OBJECTID",
+    "geometry": "point",
+    "metadataReviewed": "2026-11-29"
+  },
+  {
+    "state": "TN",
+    "name": "Tennessee",
+    "authority": "Tennessee DOT",
+    "url": "https://services2.arcgis.com/nf3p7v7Zy4fTOh6M/ArcGIS/rest/services/Mile_Marker/FeatureServer/0",
+    "route": "ROUTE_NAME",
+    "marker": "MARKER",
+    "fields": "OBJECTID,ROUTE_NAME,MARKER,REF_NO,LOG_MILE,COUNTY,DATE_COLL,FEAT_DESC",
+    "where": "MARKER IS NOT NULL",
+    "center": [
+      36.16,
+      -86.78
+    ],
+    "zoom": 12,
+    "minZoom": 11,
+    "color": "#a65a16",
+    "kind": "TDOT flat-sheet sign layer; only records with marker values displayed; agency describes data as intended for TDOT use, terms require review",
     "oid": "OBJECTID",
     "geometry": "point",
     "metadataReviewed": "2026-11-29"
