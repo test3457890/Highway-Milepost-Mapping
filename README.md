@@ -14,6 +14,10 @@ The startup view shows geographic boundaries of all 51 jurisdictions with Alaska
 
 [Release readiness, security, and licensing review](docs/release-readiness.md). Maine, Mississippi and D.C. also have separate official roadway-geometry adapters; these are not sign inventories. Run `python scripts/package-offline.py` to build a checksum-verified boundary-viewer ZIP. No offline street tiles or bulk mileposts are included.
 
+## Native applications
+
+Initial Tauri Rust shell and build configuration for Windows, macOS, Linux, Android and iOS. See [platform setup and routing limitations](docs/platforms-and-routing.md). Native binaries and device validation are not yet confirmed.
+
 ## Experimental route planning
 
 Open Route planning to request a driving route, inspect turn instructions, optionally compare GPS position locally and read a selected instruction aloud. Explicit consent is required because the FOSSGIS public service logs route coordinates. Manual instruction progression only; no live traffic, automatic rerouting or road-matched guidance. See [OSRM service policy](https://routing.openstreetmap.de/about.html). Not for use while driving.

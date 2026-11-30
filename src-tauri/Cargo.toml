@@ -1,0 +1,15 @@
+[package]
+name = "highway-milepost-mapping"
+version = "0.7.0-dev"
+edition = "2021"
+[lib]
+name = "highway_milepost_mapping_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+[build-dependencies]
+tauri-build = { version = "=2.7.6", features = [] }
+[dependencies]
+tauri = { version = "=2.12.7", features = [] }
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true

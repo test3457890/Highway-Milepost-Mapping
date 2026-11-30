@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Highway Milepost Mapping",
+  "version": "0.7.0-dev",
+  "identifier": "org.highwaymilepost.mapping",
+  "build": {
+    "beforeBuildCommand": "node scripts/stage-native.mjs",
+    "frontendDist": "../dist-native"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Highway Milepost Mapping",
+        "width": 1440,
+        "height": 900,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "capabilities": [],
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://*.arcgis.com https://aldotgis.dot.state.al.us https://azgeo.az.gov https://caltrans-gis.dot.ca.gov https://data.wsdot.wa.gov https://dotapp9.dot.state.mn.us https://dtdapps.codot.gov https://enterprise.firstmaptest.delaware.gov https://geodata.hawaii.gov https://gis.ardot.gov https://gis.deq.wyo.gov https://gis.dot.nv.gov https://gis.dot.ny.gov https://gis.indot.in.gov https://gis.iowadot.gov https://gis.maine.gov https://gis.mississippi.edu https://gis.mtmdt.us https://gis.odf.oregon.gov https://gis.scdot.org https://gis1.dot.illinois.gov https://gisagomdot.state.mi.us https://giscat.ne.gov https://gisp.itd.idaho.gov https://gisportal.dot.ct.gov https://kanplan.ksdot.gov https://kygisserver.ky.gov https://map.pikepass.com https://maps.dot.nh.gov https://maps.dotd.la.gov https://maps.roads.maryland.gov https://maps.vtrans.vermont.gov https://maps2.dcgis.dc.gov https://mapservices.pasda.psu.edu https://mapsonline.modot.mo.gov https://overpass-api.de https://risegis.ri.gov https://rnhp.dot.ga.gov https://roads.udot.utah.gov https://routing.openstreetmap.de https://sdgis.sd.gov https://services.arcgis.com https://services1.arcgis.com https://services2.arcgis.com https://services7.arcgis.com https://tims.dot.state.oh.us https://www.arcgis.com; font-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Productivity",
+    "shortDescription": "Highway reference mapping and experimental route planning",
+    "longDescription": "Research preview. Not a certified navigation or dispatch product."
+  }
+}
