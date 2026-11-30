@@ -8,15 +8,23 @@ The startup view shows geographic boundaries of all 51 jurisdictions with Alaska
 
 `python -m http.server 8000`, then open http://localhost:8000/. The national overview loads entirely from local repository assets. Internet is needed only when opening the detailed road map or querying agencies. Select a jurisdiction and layer, zoom in, and load the viewport. The point layer identifies community-only sources; community results are not government sign inventories. Click a result to inspect its source and original attributes. Federal route search supports all 51 jurisdictions, route type/number and optional measured milepoint. The optional GPS comparison uses only already loaded point records and straight-line distance; it does not identify your road or share your location with an agency.
 
+## Application screenshots
+
+[Browse all eight current Chromium captures](docs/screenshots/README.md).
+
+![National overview, Graphite](docs/screenshots/01-national-graphite.png)
+
+![Route planning workspace](docs/screenshots/07-route-planner.png)
+
 ## Release preparation
 
-[Authentic browser captures](docs/screenshots/README.md) · [Verification run](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46326855473) · [Offline ZIP and screenshots artifact](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46326855473/artifacts/15335698262). The preview-release API returned 403; a repository owner must publish it manually.
+[Authentic browser captures](docs/screenshots/README.md) · [Verification run](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46329564117) · [Offline ZIP and screenshots artifact](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46329564117/artifacts/15337366533). The preview-release API returned 403; a repository owner must publish it manually.
 
 [Release readiness, security, and licensing review](docs/release-readiness.md). Maine, Mississippi and D.C. also have separate official roadway-geometry adapters; these are not sign inventories. Run `python scripts/package-offline.py` to build a checksum-verified boundary-viewer ZIP. No offline street tiles or bulk mileposts are included.
 
 ## Native applications
 
-Initial Tauri Rust shell and build configuration for Windows, macOS, Linux, Android and iOS. See [platform setup and routing limitations](docs/platforms-and-routing.md). Native binaries and device validation are not yet confirmed.
+Initial Tauri Rust shell and build configuration for Windows, macOS, Linux, Android and iOS. See [platform setup and routing limitations](docs/platforms-and-routing.md). Development packages built on Windows, Linux, macOS Intel and Apple Silicon, Android ARM64 and the iOS simulator. Builds precede the latest application changes; installation, signing and physical-device validation remain pending.
 
 ## Experimental route planning
 
