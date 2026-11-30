@@ -1,0 +1,73 @@
+name: Publish current application screenshots
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-screenshots.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-screenshots
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Verify successful browser run and retrieve original images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_SHA: fb1b54265b9ac7d49e8fb67f3b16524f8e0ccd38
+          RUN_ID: '46329564117'
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .head_sha)" = "$TESTED_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | select(.name=="fixtures-and-browser") | .conclusion')" = success
+          git merge-base --is-ancestor "$TESTED_SHA" HEAD
+          for f in *.js *.html style.css package.json scripts/capture-ui.py; do
+            git diff --quiet "$TESTED_SHA" HEAD -- "$f"
+          done
+          gh run download "$RUN_ID" --name authentic-browser-captures-and-offline-package --dir "$RUNNER_TEMP/captures"
+          cd "$RUNNER_TEMP/captures/docs/screenshots"
+          test "$(find . -maxdepth 1 -name '*.png' | wc -l)" -eq 8
+          python3 -c "from pathlib import Path; assert all(p.read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a')) for p in Path('.').glob('*.png'))"
+      - name: Commit verified screenshots and update documentation
+        run: |
+          set -euo pipefail
+          mkdir -p docs/screenshots
+          cp "$RUNNER_TEMP/captures/docs/screenshots/"*.png docs/screenshots/
+          cat > docs/screenshots/README.md <<'EOF'
+          # Current application screenshots
+
+          Eight authentic Chromium screenshots from [successful verification run 46329564117](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46329564117), application commit `fb1b54265b9ac7d49e8fb67f3b16524f8e0ccd38`. Network access to external providers was blocked for the browser tests; route planner screenshots show the actual unloaded workspace rather than a fabricated live route. Separate route behavior tests use explicitly synthetic responses.
+
+          - [National overview, Graphite](01-national-graphite.png)
+          - [National overview, Paper](02-national-paper.png)
+          - [Essential workspace, Paper](03-essential-paper.png)
+          - [Technical workspace, Graphite](04-technical-graphite.png)
+          - [Offline national overview](05-offline-national.png)
+          - [Mobile mapping](06-mobile.png)
+          - [Route planner desktop](07-route-planner.png)
+          - [Route planner mobile](08-mobile-route-planner.png)
+
+          These are web application captures, not native OS installation screenshots. Reproduce using `python scripts/capture-ui.py`.
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("README.md")
+          p.write_text("# Highway Milepost Mapping\n\nDevelopment preview 0.7.0-dev. Independent transportation GIS research application; not affiliated with transportation agencies. Not for operational navigation or emergency dispatch.\n\n## Run\n\nThe startup view shows geographic boundaries of all 51 jurisdictions with Alaska and Hawaii insets. Select a state and use Detailed road map to view roads. [Design and boundary sources](docs/map-design.md).\n\n`python -m http.server 8000`, then open http://localhost:8000/. The national overview loads entirely from local repository assets. Internet is needed only when opening the detailed road map or querying agencies. Select a jurisdiction and layer, zoom in, and load the viewport. The point layer identifies community-only sources; community results are not government sign inventories. Click a result to inspect its source and original attributes. Federal route search supports all 51 jurisdictions, route type/number and optional measured milepoint. The optional GPS comparison uses only already loaded point records and straight-line distance; it does not identify your road or share your location with an agency.\n\n## Application screenshots\n\n[Browse all eight current Chromium captures](docs/screenshots/README.md).\n\n![National overview, Graphite](docs/screenshots/01-national-graphite.png)\n\n![Route planning workspace](docs/screenshots/07-route-planner.png)\n\n## Release preparation\n\n[Authentic browser captures](docs/screenshots/README.md) · [Verification run](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46329564117) · [Offline ZIP and screenshots artifact](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46329564117/artifacts/15337366533). The preview-release API returned 403; a repository owner must publish it manually.\n\n[Release readiness, security, and licensing review](docs/release-readiness.md). Maine, Mississippi and D.C. also have separate official roadway-geometry adapters; these are not sign inventories. Run `python scripts/package-offline.py` to build a checksum-verified boundary-viewer ZIP. No offline street tiles or bulk mileposts are included.\n\n## Native applications\n\nInitial Tauri Rust shell and build configuration for Windows, macOS, Linux, Android and iOS. See [platform setup and routing limitations](docs/platforms-and-routing.md). Development packages built on Windows, Linux, macOS Intel and Apple Silicon, Android ARM64 and the iOS simulator. Builds precede the latest application changes; installation, signing and physical-device validation remain pending.\n\n## Experimental route planning\n\nOpen Route planning to request a driving route, inspect turn instructions, optionally compare GPS position locally and read a selected instruction aloud. Explicit consent is required because the FOSSGIS public service logs route coordinates. Manual instructions plus opt-in experimental route-proximity progression and local-voice speech. No live traffic, automatic rerouting or road-network-matched guidance. See [OSRM service policy](https://routing.openstreetmap.de/about.html). Not for use while driving.\n\n## Automatic government source refresh\n\nWeekly metadata checks track government source availability, provider edit dates and schema changes. Map queries retrieve current published records on demand; an opt-in 15-minute refresh can refresh the successfully loaded government viewport while the map is visible. [Status report](docs/government-dataset-status.json) · [First live validation results](docs/live-validation-results.md). No raw dataset redistribution or automatic unreviewed schema changes.\n\n## Coverage\n\n- 51/51 federal HPMS query configurations; 51/51 jurisdiction point configurations: 48 agency-source configurations (including experimental, mirrored, partial-network and runtime-resolved feeds) and 3 community-only OpenStreetMap configurations (DC, ME, MS). No live or physical sign completeness claim.\n- [All 51 jurisdiction sources and research gaps](docs/national-source-registry.md). Federal ranges are measured planning data, not roadside sign locations. State sources vary in date, coverage and sign status.\n- `npm test`: deterministic fixtures. `npm run validate:live`: real metadata and sample queries, writes live-validation.json and fails on errors. A passing sample is not complete coverage or field accuracy validation. Local DNS blocked live checks during this update.\n- [Offline viewer](offline.html): open the standalone HTML file locally and import permitted WGS84 GeoJSON points or road lines with source and date. No external requests, basemap, or routing. [Browser verification](docs/offline-verification.md). Nationwide downloadable government-data and tile packs are not supplied; agency terms and offline tile provider must be reviewed first. No automatic uploads of GPS or emergency dispatch. Copy reference information only after checking the displayed data.\n- To publish: follow the release workflow instructions in docs/release-readiness.md. The Pages site is not yet verified. Pages has not been enabled or verified by this update.\n\n[Original feature proposal](docs/feature-proposal.txt).\n")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots/*.png docs/screenshots/README.md README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish eight current browser screenshots and README gallery"
+            git push origin HEAD:main
+          fi

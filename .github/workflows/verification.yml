@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths-ignore:
       - '.github/workflows/publish-preview.yml'
+      - '.github/workflows/publish-screenshots.yml'
       - '.github/workflows/pages.yml'
       - '.github/workflows/verification.yml'
       - 'docs/**'
