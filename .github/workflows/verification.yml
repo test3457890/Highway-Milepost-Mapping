@@ -6,11 +6,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: verification-${{ github.ref }}
+  group: verification-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   fixtures-and-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -26,10 +26,10 @@ jobs:
       - run: |
           for f in *.js *.mjs; do node --check "$f"; done
           python -m py_compile scripts/capture-ui.py scripts/package-offline.py
+      - run: python scripts/package-offline.py
       - run: python -m pip install playwright==1.55.0
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/capture-ui.py
-      - run: python scripts/package-offline.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -41,7 +41,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
   live-data:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
