@@ -465,9 +465,14 @@ export function federalSource(code,roadClass='highways') {
  const clauses={highways:' AND (RouteSigning IN (2,3,4) OR F_SYSTEM IN (1,2,3))',interstate:' AND F_SYSTEM = 1',all:''}; if(!Object.hasOwn(clauses,roadClass)) throw new Error('Unknown road class');
  return {state:code,name:code,authority:'FHWA / BTS, 2024 HPMS',kind:'Federal measured road segment; NOT a physical milepost sign',url:nationalUrl,fields:'OBJECTID,STATE_ID,ROUTE_ID,RouteName,RouteNumber,RouteSigning,RouteQualifier,COUNTY_ID,BEGIN_POINT,END_POINT,DATA_YEAR,F_SYSTEM',where:'STATE_ID = '+r.fips+' AND BEGIN_POINT IS NOT NULL AND END_POINT IS NOT NULL'+clauses[roadClass],center:r.center,zoom:12,minZoom:11,color:'#2669a9',line:true};
 }
+export const dedicatedFederalStates = ["MN","MO","NE","NY","NC","OH","OK","OR","PA","TX","VA","WI"];
+export function preferredFederalSource(code,roadClass='highways') {
+ const s=federalSource(code,roadClass);if(!dedicatedFederalStates.includes(code))return s;
+ return {...s,url:'https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_'+code+'_2024/FeatureServer/0',authority:'USDOT / FHWA, state-specific 2024 HPMS',kind:'Federal measured road segment (state-specific 2024 HPMS); NOT a physical milepost sign',fields:s.fields.toLowerCase(),where:s.where.replace(/\b(STATE_ID|BEGIN_POINT|END_POINT|RouteSigning|F_SYSTEM)\b/g,k=>k.toLowerCase()),oid:'objectid',dedicated:true};
+}
 export function normalizeSegment(s,f) {
- const a=f.attributes||{}, g=f.geometry||{}; const r=stateRegistry.find(x=>x.code===s.state);
- if(!r||a.STATE_ID!==r.fips||a.OBJECTID==null||!a.ROUTE_ID||!Number.isFinite(a.BEGIN_POINT)||!Number.isFinite(a.END_POINT)||!Array.isArray(g.paths))return null;
+ const raw=f.attributes||{}, byLower=Object.fromEntries(Object.entries(raw).map(([k,v])=>[k.toLowerCase(),v])),a=Object.fromEntries('OBJECTID,STATE_ID,ROUTE_ID,RouteName,RouteNumber,RouteSigning,RouteQualifier,COUNTY_ID,BEGIN_POINT,END_POINT,DATA_YEAR,F_SYSTEM'.split(',').map(k=>[k,byLower[k.toLowerCase()]])), g=f.geometry||{}; const r=stateRegistry.find(x=>x.code===s.state);
+ if(!r||a.STATE_ID!==r.fips||(s.dedicated&&a.DATA_YEAR!==2024)||a.OBJECTID==null||!a.ROUTE_ID||!Number.isFinite(a.BEGIN_POINT)||!Number.isFinite(a.END_POINT)||!Array.isArray(g.paths))return null;
  const paths=g.paths.filter(p=>Array.isArray(p)&&p.length>=2&&p.every(v=>Array.isArray(v)&&Number.isFinite(v[0])&&Number.isFinite(v[1])&&Math.abs(v[0])<=180&&Math.abs(v[1])<=90)).map(p=>p.map(v=>[v[1],v[0]]));if(!paths.length)return null;
- return {id:s.state+':HPMS:'+a.OBJECTID,state:s.state,route:String(a.RouteName||a.ROUTE_ID),marker:a.BEGIN_POINT+' to '+a.END_POINT,kind:s.kind,source:s.url,color:s.color,paths,extra:{'Record ID':a.OBJECTID,'Route ID':a.ROUTE_ID,'Route number':a.RouteNumber,'Signing code':a.RouteSigning,'Route qualifier':a.RouteQualifier,'County code':a.COUNTY_ID,'Beginning milepoint':a.BEGIN_POINT,'Ending milepoint':a.END_POINT,'Data year':a.DATA_YEAR,'Functional class':a.F_SYSTEM}};
+ return {id:s.state+(s.dedicated?':HPMS-state-2024:':':HPMS:')+a.OBJECTID,state:s.state,route:String(a.RouteName||a.ROUTE_ID),marker:a.BEGIN_POINT+' to '+a.END_POINT,kind:s.kind,source:s.url,color:s.color,paths,extra:{'Record ID':a.OBJECTID,'Route ID':a.ROUTE_ID,'Route number':a.RouteNumber,'Signing code':a.RouteSigning,'Route qualifier':a.RouteQualifier,'County code':a.COUNTY_ID,'Beginning milepoint':a.BEGIN_POINT,'Ending milepoint':a.END_POINT,'Data year':a.DATA_YEAR,'Functional class':a.F_SYSTEM}};
 }

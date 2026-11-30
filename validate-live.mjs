@@ -1,12 +1,13 @@
 import {sources} from './data.js';
-import {stateRegistry,federalSource,normalizeSegment} from './national.js';
+import {stateRegistry,preferredFederalSource,dedicatedFederalStates,normalizeSegment} from './national.js';
 import {resolveSource,pointRecords,loadCommunity,referenceSource,communityJurisdictions} from './point-adapters.js';
 import {agencyRoadSources,normalizeAgencyRoad} from './agency-roads.js';
 import {sampleBounds,sampleParams,summarize} from './live-validation-core.js';
 import {writeFile} from 'node:fs/promises';
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const read=async(url,timeout=25000)=>{const res=await fetch(url,{signal:AbortSignal.timeout(timeout),redirect:'error',headers:{Accept:'application/json','User-Agent':'HighwayMilepostMapping/0.7 (https://github.com/test3457890/Highway-Milepost-Mapping)'}});if(!res.ok)throw Error('HTTP '+res.status);const j=await res.json();if(j.error)throw Error([j.error.message,...(j.error.details||[])].join(' ').slice(0,400));return j;};
-const jobs=[...agencyRoadSources.map(s=>({s,type:'agency-road'})),...sources.map(s=>({s,type:'state'})),...stateRegistry.map(r=>({s:federalSource(r.code,'all'),type:'federal'}))],metadata=new Map(),results=[];
+const targeted=process.argv.includes('--federal-targeted');
+const allJobs=[...agencyRoadSources.map(s=>({s,type:'agency-road'})),...sources.map(s=>({s,type:'state'})),...stateRegistry.map(r=>({s:preferredFederalSource(r.code,'all'),type:'federal'}))];const jobs=targeted?allJobs.filter(j=>j.type==='federal'&&dedicatedFederalStates.includes(j.s.state)):allJobs,metadata=new Map(),results=[];
 for(const {s:config,type} of jobs){
  let s=config,result={state:s.state,type,source:s.url,status:'failed',attempts:[]};
  try{
@@ -35,9 +36,9 @@ for(const {s:config,type} of jobs){
 }
 // Small, identified Overpass queries only. Do not bypass rejection/rate limiting.
 let refused=false;
-for(const code of communityJurisdictions){
+for(const code of targeted?[]:communityJurisdictions){
  const s=referenceSource(code),b=sampleBounds(s,.4),result={state:code,type:'community',source:s.url,checkedAt:new Date().toISOString(),status:'failed'};
  try{if(refused)throw Error('Skipped after provider refused earlier request; no bypass attempted');const q=await loadCommunity(s,b,AbortSignal.timeout(25000));result.status=q.records.length?'sample-passed':'no-valid-sample';result.validCount=q.records.length;result.bounds=b;result.evidence=q.records.slice(0,2).map(p=>({id:p.id,route:p.route,marker:p.marker,coordinate:[p.lon,p.lat],source:p.source}));}
  catch(e){result.error=e.message;if(/HTTP (401|403|406|429)/.test(e.message))refused=true;}results.push(result);console.log(code,result.type,result.status,result.error||'');await delay(1500);
 }
-const summary=summarize(results);await writeFile('live-validation.json',JSON.stringify({checkedAt:new Date().toISOString(),summary,scope:'Live sample evidence only; not complete coverage or field verified coordinates',results},null,2)+'\n');console.log('RESULT_SUMMARY '+JSON.stringify(summary));if(summary.passed!==summary.total)process.exitCode=1;
+const summary=summarize(results);await writeFile(targeted?'federal-targeted-validation.json':'live-validation.json',JSON.stringify({checkedAt:new Date().toISOString(),summary,scope:'Live sample evidence only; not complete coverage or field verified coordinates',results},null,2)+'\n');console.log('RESULT_SUMMARY '+JSON.stringify(summary));if(summary.passed!==summary.total)process.exitCode=1;

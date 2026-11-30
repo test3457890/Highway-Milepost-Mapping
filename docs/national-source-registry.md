@@ -81,3 +81,24 @@ Federal measured-range configuration: 51/51. State point adapter configuration: 
 - [Wisconsin metadata](https://www.arcgis.com/sharing/rest/content/items/a23132039c054ac8b8f334184ce6d6fc/info/metadata/metadata.xml?format=default&output=html): allow the documented singular title MILE MARKER as well as Mile Markers, while preserving exact item ID and field/geometry validation.
 - Federal requests use small spatial envelopes and omit statewide ordering; retry only bounded samples or a capped fallback. Metadata shared across federal jobs. No synthetic samples count as live passes.
 - [Overpass usage](https://wiki.openstreetmap.org/wiki/Overpass_API): identify Node client and request JSON; stop if service rejects or rate limits, without switching hosts to evade restrictions.
+
+## State-specific federal HPMS endpoints (2024)
+
+The [USDOT hosted service directory](https://geo.dot.gov/server/rest/services/Hosted) lists individual 2024 HPMS services for all twelve states below. Oklahoma and New York layer metadata establish lower-case field names, polyline geometry, WGS84 and measured begin/end values. Other layer schemas and live samples require runtime validation. The detailed map and selected-state route search use these dedicated federal feeds; nationwide route search retains the national layer. The original national data remain available as a separate source; no state DOT or synthetic point data are substituted for federal segments. Require matching FIPS and 2024 data year.
+
+| State | Official service |
+|---|---|
+| MN | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_MN_2024/FeatureServer) |
+| MO | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_MO_2024/FeatureServer) |
+| NE | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_NE_2024/FeatureServer) |
+| NY | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_NY_2024/FeatureServer) |
+| NC | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_NC_2024/FeatureServer) |
+| OH | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_OH_2024/FeatureServer) |
+| OK | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_OK_2024/FeatureServer) |
+| OR | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_OR_2024/FeatureServer) |
+| PA | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_PA_2024/FeatureServer) |
+| TX | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_TX_2024/FeatureServer) |
+| VA | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_VA_2024/FeatureServer) |
+| WI | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_WI_2024/FeatureServer) |
+
+[2024 HPMS federal dataset catalog](https://catalog.data.gov/dataset/highway-performance-monitoring-system-hpms-2024). This is an annual planning snapshot, not physical sign locations or an operational navigation dataset. Focused validation is `node validate-live.mjs --federal-targeted` and creates `federal-targeted-validation.json`. Do not add its successes to the nationwide report without deduplicating jurisdictions and preserving the actual source and timestamp.

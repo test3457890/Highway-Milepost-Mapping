@@ -2,11 +2,11 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {sources} from './data.js';
 import {agencyRoadSources} from './agency-roads.js';
-import {nationalUrl,federalSource} from './national.js';
+import {nationalUrl,federalSource,preferredFederalSource,dedicatedFederalStates} from './national.js';
 import {resolveSource,readJSON} from './point-adapters.js';
 const file='docs/government-dataset-status.json';
 const previous=await readFile(file,'utf8').then(JSON.parse).catch(()=>({sources:[]}));
-const configs=[...sources.map(s=>({...s,type:'point'})),...agencyRoadSources.map(s=>({...s,type:'road'})),{...federalSource('AZ','all'),state:'US',authority:'FHWA / BTS',url:nationalUrl,type:'federal',line:true}];
+const configs=[...dedicatedFederalStates.map(code=>({...preferredFederalSource(code,'all'),type:'federal-state'})),...sources.map(s=>({...s,type:'point'})),...agencyRoadSources.map(s=>({...s,type:'road'})),{...federalSource('AZ','all'),state:'US',authority:'FHWA / BTS',url:nationalUrl,type:'federal',line:true}];
 const checkedAt=new Date().toISOString(),results=[];
 for(const s of configs){
  const key=s.state+':'+s.type,old=previous.sources.find(x=>x.key===key);
