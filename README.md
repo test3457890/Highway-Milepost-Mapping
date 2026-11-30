@@ -20,7 +20,7 @@ Initial Tauri Rust shell and build configuration for Windows, macOS, Linux, Andr
 
 ## Experimental route planning
 
-Open Route planning to request a driving route, inspect turn instructions, optionally compare GPS position locally and read a selected instruction aloud. Explicit consent is required because the FOSSGIS public service logs route coordinates. Manual instruction progression only; no live traffic, automatic rerouting or road-matched guidance. See [OSRM service policy](https://routing.openstreetmap.de/about.html). Not for use while driving.
+Open Route planning to request a driving route, inspect turn instructions, optionally compare GPS position locally and read a selected instruction aloud. Explicit consent is required because the FOSSGIS public service logs route coordinates. Manual instructions plus opt-in experimental route-proximity progression and local-voice speech. No live traffic, automatic rerouting or road-network-matched guidance. See [OSRM service policy](https://routing.openstreetmap.de/about.html). Not for use while driving.
 
 ## Automatic government source refresh
 
