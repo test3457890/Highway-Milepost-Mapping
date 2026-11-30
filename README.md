@@ -6,7 +6,7 @@ Development preview 0.7.0-dev. Independent transportation GIS research applicati
 
 The startup view shows geographic boundaries of all 51 jurisdictions with Alaska and Hawaii insets. Select a state and use Detailed road map to view roads. [Design and boundary sources](docs/map-design.md).
 
-`python -m http.server 8000`, then open http://localhost:8000/. The national overview loads entirely from local repository assets. Internet is needed only when opening the detailed road map or querying agencies. Select a jurisdiction and layer, zoom in, and load the viewport. The point layer identifies community-only sources; community results are not government sign inventories. Click a result to inspect its source and original attributes. Federal route search supports all 51 jurisdictions, route type/number and optional measured milepoint. Twelve jurisdictions use individual USDOT 2024 HPMS services for detailed map and selected-state searches to reduce reliance on the national feed. Nationwide search continues to use the national service. The optional GPS comparison uses only already loaded point records and straight-line distance; it does not identify your road or share your location with an agency.
+`python -m http.server 8000`, then open http://localhost:8000/. The national overview loads entirely from local repository assets. Internet is needed only when opening the detailed road map or querying agencies. Select a jurisdiction and layer, zoom in, and load the viewport. The point layer identifies community-only sources; community results are not government sign inventories. Click a result to inspect its source and original attributes. Federal route search supports all 51 jurisdictions, route type/number and optional measured milepoint. All 51 national federal sample checks passed. Twelve jurisdictions also offer individual USDOT 2024 HPMS services as selectable alternatives for detailed maps and selected-state search. Nationwide search continues to use the verified national service. The optional GPS comparison uses only already loaded point records and straight-line distance; it does not identify your road or share your location with an agency.
 
 ## Application screenshots
 
@@ -32,7 +32,7 @@ Open Route planning to request a driving route, inspect turn instructions, optio
 
 ## Automatic government source refresh
 
-Weekly metadata checks track government source availability, provider edit dates and schema changes. Map queries retrieve current published records on demand; an opt-in 15-minute refresh can refresh the successfully loaded government viewport while the map is visible. [Status report](docs/government-dataset-status.json) · [First live validation results](docs/live-validation-results.md). No raw dataset redistribution or automatic unreviewed schema changes.
+Weekly metadata checks track government source availability, provider edit dates and schema changes. Map queries retrieve current published records on demand; an opt-in 15-minute refresh can refresh the successfully loaded government viewport while the map is visible. [Status report](docs/government-dataset-status.json) · [Live validation results: 97/105, federal 51/51](docs/live-validation-results.md). No raw dataset redistribution or automatic unreviewed schema changes.
 
 ## Coverage
 

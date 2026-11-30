@@ -1,6 +1,6 @@
 import { sources, jurisdictions, queryParams, normalizePoint, normalizePoints, matches } from './data.js';
 
-import { stateRegistry, federalSource, preferredFederalSource, normalizeSegment, nationalUrl } from './national.js';
+import { stateRegistry, federalSource, preferredFederalSource, dedicatedFederalStates, normalizeSegment, nationalUrl } from './national.js';
 
 import {agencyRoadSource,normalizeAgencyRoad} from './agency-roads.js';
 import {researchLeads} from './research.js';
@@ -19,7 +19,7 @@ function refreshTable(shown){$('recordCount').textContent=shown.length+' records
 
 let records=[], controller=null, revision=0, selectedRecord=null, lastAgencyLoad=0;
 const status = message => { $('status').textContent=message; };
-const selected = () => $('mode').value==='federal' ? preferredFederalSource($('state').value,$('roadClass').value) : $('mode').value==='agency-road'?agencyRoadSource($('state').value):referenceSource($('state').value);
+const selected = () => $('mode').value==='federal' ? federalSource($('state').value,$('roadClass').value) : $('mode').value==='federal-state'?preferredFederalSource($('state').value,$('roadClass').value): $('mode').value==='agency-road'?agencyRoadSource($('state').value):referenceSource($('state').value);
 for (const [code,name] of jurisdictions) {
   const opt=document.createElement('option'); opt.value=code;
   opt.textContent=name+(sources.some(s=>s.state===code)?' (agency-source configuration)':' (community only)');
@@ -35,7 +35,8 @@ function setSource(move=true) {
   $('stateName').textContent=jurisdictions.find(x=>x[0]===state.code)[1]; refreshOverview();
   $('portal').href=state.portal; $('portal').textContent='State GIS catalog';
   const option=$('mode').querySelector('option[value="agency-road"]');option.disabled=!agencyRoadSource(state.code);if($('mode').value==='agency-road'&&option.disabled){$('mode').value='federal';return setSource(move);}
-  $('roadClass').disabled=$('mode').value!=='federal';
+  const federalOption=$('mode').querySelector('option[value="federal-state"]');federalOption.disabled=!dedicatedFederalStates.includes(state.code);if($('mode').value==='federal-state'&&federalOption.disabled){$('mode').value='federal';return setSource(move);}
+  $('roadClass').disabled=!['federal','federal-state'].includes($('mode').value);
   $('source').textContent=s ? s.authority+' · '+s.kind : 'State point adapter pending; switch to federal measured road segments.';
   $('sourceLink').textContent=s?(s.community?'Community tagging documentation':'Source metadata'):researchLeads[state.code]?'Research lead (not integrated)':'';
   if(s) $('sourceLink').href=s.url; else if(researchLeads[state.code]) $('sourceLink').href=researchLeads[state.code][0]; else $('sourceLink').removeAttribute('href');
@@ -101,7 +102,7 @@ $('filter').addEventListener('input',()=>status(draw()+' of '+records.length+' l
 setSource(false);
 for(const el of document.querySelectorAll('[data-state]')){const choose=()=>{$('state').value=el.dataset.state;setSource(false);};el.addEventListener('click',choose);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});}
 $('routeSearch').addEventListener('submit',async e=>{
- e.preventDefault();const scope=$('searchScope').value==='all'?'ALL':$('state').value;const searchSource=scope==='ALL'?null:preferredFederalSource(scope,'all');let q;try{q=routeQuery(scope,$('signing').value,$('routeNumber').value,$('milepoint').value);}catch(err){status(err.message);return;}if(!await showRoadMap(false))return;
+ e.preventDefault();const scope=$('searchScope').value==='all'?'ALL':$('state').value;const useDedicated=scope!=='ALL'&&$('mode').value==='federal-state';const searchSource=scope==='ALL'?null:useDedicated?preferredFederalSource(scope,'all'):federalSource(scope,'all');let q;try{q=routeQuery(scope,$('signing').value,$('routeNumber').value,$('milepoint').value,useDedicated);}catch(err){status(err.message);return;}if(!await showRoadMap(false))return;
  controller?.abort();controller=new AbortController();const signal=controller.signal;const run=++revision;records=[];markers?.clearLayers();refreshTable([]);$('detail').textContent='Select a result.';status('Searching national HPMS planning records…');
  try{const res=await fetch((searchSource?.url||nationalUrl)+'/query?'+q,{signal:AbortSignal.any([signal,AbortSignal.timeout(25000)]),credentials:'omit',redirect:'error'});if(!res.ok)throw Error('HTTP '+res.status);const body=await res.json();if(body.error||!Array.isArray(body.features))throw Error(body.error?.message||'Unexpected response');if(run!==revision)return;
  records=body.features.flatMap(f=>{const st=stateRegistry.find(s=>s.fips===f.attributes?.STATE_ID);const p=searchSource?normalizeSegment(searchSource,f):st?normalizeSegment(federalSource(st.code,'all'),f):null;return p?[p]:[];});$('filter').value='';const n=draw();resultNote=' Federal measured ranges, not sign locations.'+(body.exceededTransferLimit||body.features.length>=500?' Results limited to 500; narrow the search.':'');status(n+' road segments found.'+resultNote);

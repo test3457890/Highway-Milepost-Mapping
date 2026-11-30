@@ -84,7 +84,7 @@ Federal measured-range configuration: 51/51. State point adapter configuration: 
 
 ## State-specific federal HPMS endpoints (2024)
 
-The [USDOT hosted service directory](https://geo.dot.gov/server/rest/services/Hosted) lists individual 2024 HPMS services for all twelve states below. Oklahoma and New York layer metadata establish lower-case field names, polyline geometry, WGS84 and measured begin/end values. Other layer schemas and live samples require runtime validation. The detailed map and selected-state route search use these dedicated federal feeds; nationwide route search retains the national layer. The original national data remain available as a separate source; no state DOT or synthetic point data are substituted for federal segments. Require matching FIPS and 2024 data year.
+The [USDOT hosted service directory](https://geo.dot.gov/server/rest/services/Hosted) lists individual 2024 HPMS services for all twelve states below. Oklahoma and New York layer metadata establish lower-case field names, polyline geometry, WGS84 and measured begin/end values. Other layer schemas and live samples require runtime validation. The verified national layer remains the default for detailed maps and route search. Select Federal state-specific alternative for any of these twelve states to use the separate feed. These alternatives are subject to separate validation; no state DOT or synthetic point data are substituted for federal segments. Require matching FIPS and 2024 data year.
 
 | State | Official service |
 |---|---|
@@ -102,3 +102,5 @@ The [USDOT hosted service directory](https://geo.dot.gov/server/rest/services/Ho
 | WI | [HPMS 2024](https://geo.dot.gov/server/rest/services/Hosted/HPMS_FULL_WI_2024/FeatureServer) |
 
 [2024 HPMS federal dataset catalog](https://catalog.data.gov/dataset/highway-performance-monitoring-system-hpms-2024). This is an annual planning snapshot, not physical sign locations or an operational navigation dataset. Focused validation is `node validate-live.mjs --federal-targeted` and creates `federal-targeted-validation.json`. Do not add its successes to the nationwide report without deduplicating jurisdictions and preserving the actual source and timestamp.
+
+Nationwide validation run [46329564185](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46329564185) passed all 51 national federal samples, including the twelve earlier timeouts. The dedicated state alternatives are not needed to count those passes.

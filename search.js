@@ -1,9 +1,9 @@
 import { federalSource, preferredFederalSource, stateRegistry } from './national.js';
-export function routeQuery(state,signing,route,mile){
+export function routeQuery(state,signing,route,mile,useDedicated=false){
   if(!['2','3','4'].includes(String(signing)))throw Error('Select a supported route signing system');
   if(!/^\d{1,5}$/.test(String(route))||Number(route)<1)throw Error('Enter a numeric route number');
   if(mile!==''&&(!/^\d{1,5}(\.\d{1,3})?$/.test(String(mile))||!Number.isFinite(Number(mile))))throw Error('Enter a nonnegative milepoint (up to three decimals)');
-  const s=state==='ALL'?federalSource('AZ','all'):preferredFederalSource(state,'all');
+  const s=state==='ALL'?federalSource('AZ','all'):useDedicated?preferredFederalSource(state,'all'):federalSource(state,'all');
   const conditions=[state==='ALL'?'STATE_ID IN ('+stateRegistry.map(r=>r.fips).join(',')+')':s.where,'RouteSigning = '+Number(signing),'RouteNumber = '+Number(route),'BEGIN_POINT IS NOT NULL','END_POINT IS NOT NULL'];
   if(mile!==''){const m=Number(mile);conditions.push('((BEGIN_POINT <= '+m+' AND END_POINT >= '+m+') OR (END_POINT <= '+m+' AND BEGIN_POINT >= '+m+'))');}
   return new URLSearchParams({f:'json',where:s.dedicated?conditions.join(' AND ').replace(/\b(RouteSigning|RouteNumber|BEGIN_POINT|END_POINT)\b/g,k=>k.toLowerCase()):conditions.join(' AND '),outFields:s.fields,returnGeometry:'true',outSR:'4326',returnZ:'false',returnM:'false',orderByFields:(s.oid||'OBJECTID')+' ASC',resultRecordCount:'500'});

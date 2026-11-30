@@ -1,5 +1,5 @@
 import {sources} from './data.js';
-import {stateRegistry,preferredFederalSource,dedicatedFederalStates,normalizeSegment} from './national.js';
+import {stateRegistry,federalSource,preferredFederalSource,dedicatedFederalStates,normalizeSegment} from './national.js';
 import {resolveSource,pointRecords,loadCommunity,referenceSource,communityJurisdictions} from './point-adapters.js';
 import {agencyRoadSources,normalizeAgencyRoad} from './agency-roads.js';
 import {sampleBounds,sampleParams,summarize} from './live-validation-core.js';
@@ -7,7 +7,7 @@ import {writeFile} from 'node:fs/promises';
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const read=async(url,timeout=25000)=>{const res=await fetch(url,{signal:AbortSignal.timeout(timeout),redirect:'error',headers:{Accept:'application/json','User-Agent':'HighwayMilepostMapping/0.7 (https://github.com/test3457890/Highway-Milepost-Mapping)'}});if(!res.ok)throw Error('HTTP '+res.status);const j=await res.json();if(j.error)throw Error([j.error.message,...(j.error.details||[])].join(' ').slice(0,400));return j;};
 const targeted=process.argv.includes('--federal-targeted');
-const allJobs=[...agencyRoadSources.map(s=>({s,type:'agency-road'})),...sources.map(s=>({s,type:'state'})),...stateRegistry.map(r=>({s:preferredFederalSource(r.code,'all'),type:'federal'}))];const jobs=targeted?allJobs.filter(j=>j.type==='federal'&&dedicatedFederalStates.includes(j.s.state)):allJobs,metadata=new Map(),results=[];
+const allJobs=[...agencyRoadSources.map(s=>({s,type:'agency-road'})),...sources.map(s=>({s,type:'state'})),...stateRegistry.map(r=>({s:targeted?preferredFederalSource(r.code,'all'):federalSource(r.code,'all'),type:'federal'}))];const jobs=targeted?allJobs.filter(j=>j.type==='federal'&&dedicatedFederalStates.includes(j.s.state)):allJobs,metadata=new Map(),results=[];
 for(const {s:config,type} of jobs){
  let s=config,result={state:s.state,type,source:s.url,status:'failed',attempts:[]};
  try{
