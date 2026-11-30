@@ -2,6 +2,11 @@ name: Release candidate verification
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/workflows/publish-preview.yml'
+      - '.github/workflows/verification.yml'
+      - 'docs/**'
+      - 'README.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,6 +46,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
   live-data:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:

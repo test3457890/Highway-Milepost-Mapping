@@ -1,0 +1,77 @@
+name: Publish captured research preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: preview-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Verify captured run and retrieve exact artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: '46326855473'
+          TESTED_SHA: a8222998b9875750a4d341ca45ee70c2ae9ae5c3
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" --jq .head_sha)" = "$TESTED_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | select(.name=="fixtures-and-browser") | .conclusion')" = success
+          git merge-base --is-ancestor "$TESTED_SHA" HEAD
+          for f in app.js index.html offline.html style.css data.js national.js point-adapters.js agency-roads.js research.js search.js package.json; do
+            git diff --quiet "$TESTED_SHA" HEAD -- "$f"
+          done
+          mkdir -p "$RUNNER_TEMP/captures"
+          gh run download "$RUN_ID" --name authentic-browser-captures-and-offline-package --dir "$RUNNER_TEMP/captures"
+          cd "$RUNNER_TEMP/captures/dist"
+          sha256sum -c SHA256SUMS
+          cd ../docs/screenshots
+          test "$(find . -maxdepth 1 -name '*.png' | wc -l)" -eq 6
+      - name: Publish screenshots to repository
+        run: |
+          set -euo pipefail
+          mkdir -p docs/screenshots
+          cp "$RUNNER_TEMP/captures/docs/screenshots/"*.png docs/screenshots/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish six verified Chromium screenshots for v0.6.0-rc.1"
+            git push origin HEAD:main
+          fi
+      - name: Publish explicitly limited prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_SHA: a8222998b9875750a4d341ca45ee70c2ae9ae5c3
+        run: |
+          set -euo pipefail
+          if gh release view v0.6.0-rc.1 >/dev/null 2>&1; then
+            echo "Prerelease already exists; leave it unchanged."
+            exit 0
+          fi
+          cd "$RUNNER_TEMP/captures"
+          zip -q -r browser-screenshots.zip docs/screenshots
+          cat > notes.md <<'EOF'
+          Research preview, not a verified navigation or emergency-dispatch product.
+
+          Node fixture tests, syntax checks, Chromium overview/offline tests and checksum-verified offline boundary-viewer packaging passed on the tested commit. Browser captures were made with external network requests blocked; they do not validate online tiles or live milepost data.
+
+          Coverage: 51/51 federal configurations, 48 agency-related point configurations and 3 community-only point configurations. The latter jurisdictions also have supplemental official road-geometry layers, not verified sign inventories. Live feed availability, statewide completeness, sign coordinates and redistribution rights remain unresolved; consult docs/release-readiness.md and the source registry. The offline ZIP contains the viewer and boundary overview, not a national road or milepost database.
+
+          Validation run: https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46326855473
+          EOF
+          gh release create v0.6.0-rc.1 dist/highway-milepost-offline-preview.zip dist/SHA256SUMS browser-screenshots.zip --repo "$GITHUB_REPOSITORY" --target "$TESTED_SHA" --title "Highway Milepost Mapping v0.6.0-rc.1 (Research Preview)" --notes-file notes.md --prerelease

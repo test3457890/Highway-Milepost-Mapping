@@ -1,5 +1,12 @@
-# Screenshots
+# Application screenshots
 
-Version 0.4.2 requires new application captures. The old synthetic corridor screenshot predates the redesign and should not be used to represent the national interface.
+The six images were captured from the running application with Chromium in [verification run 46326855473](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46326855473), tested commit `a8222998b9875750a4d341ca45ee70c2ae9ae5c3`. Browser network access to external providers was blocked during testing. Actual national Census-derived boundaries are shown; live road and sign records were not loaded for these captures. The synthetic offline corridor is not depicted as real highway data.
 
-Run `python -m pip install playwright`, `python -m playwright install chromium`, then `python scripts/capture-ui.py` from the repository. It captures Graphite, Paper, Essential, Technical, offline overview and mobile views, using the actual local application with remote network requests blocked. It verifies 51 state paths, state selection, fallback and offline demonstration behavior. It does not validate live GIS or street tiles. No screenshots from this revision have been captured by this commit.
+- [National overview, Graphite](01-national-graphite.png)
+- [National overview, Paper](02-national-paper.png)
+- [Essential workspace, Paper](03-essential-paper.png)
+- [Technical workspace, Graphite](04-technical-graphite.png)
+- [Offline national overview](05-offline-national.png)
+- [Mobile view](06-mobile.png)
+
+The publication workflow copies the original captures without editing them. Reproduce using `python scripts/capture-ui.py`.
