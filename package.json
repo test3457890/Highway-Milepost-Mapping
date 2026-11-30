@@ -6,7 +6,8 @@
     "test": "node test.mjs && node test-routing.mjs",
     "validate:live": "node validate-live.mjs",
     "native:stage": "node scripts/stage-native.mjs",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "refresh:government": "node monitor-government.mjs"
   },
   "version": "0.7.0-dev",
   "devDependencies": {

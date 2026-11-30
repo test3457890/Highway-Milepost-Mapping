@@ -22,6 +22,10 @@ Initial Tauri Rust shell and build configuration for Windows, macOS, Linux, Andr
 
 Open Route planning to request a driving route, inspect turn instructions, optionally compare GPS position locally and read a selected instruction aloud. Explicit consent is required because the FOSSGIS public service logs route coordinates. Manual instruction progression only; no live traffic, automatic rerouting or road-matched guidance. See [OSRM service policy](https://routing.openstreetmap.de/about.html). Not for use while driving.
 
+## Automatic government source refresh
+
+Weekly metadata checks track government source availability, provider edit dates and schema changes. Map queries retrieve current published records on demand. [Status report](docs/government-dataset-status.json) · [First live validation results](docs/live-validation-results.md). No raw dataset redistribution or automatic unreviewed schema changes.
+
 ## Coverage
 
 - 51/51 federal HPMS query configurations; 51/51 jurisdiction point configurations: 48 agency-source configurations (including experimental, mirrored, partial-network and runtime-resolved feeds) and 3 community-only OpenStreetMap configurations (DC, ME, MS). No live or physical sign completeness claim.

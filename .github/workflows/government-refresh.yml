@@ -1,0 +1,50 @@
+name: Weekly government dataset metadata refresh
+on:
+  schedule:
+    - cron: '23 10 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/government-refresh.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: government-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - id: monitor
+        continue-on-error: true
+        run: npm run refresh:government
+      - name: Publish metadata report, not raw government data
+        run: |
+          set -euo pipefail
+          test -s docs/government-dataset-status.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/government-dataset-status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh government source metadata"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: government-dataset-status
+          path: docs/government-dataset-status.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Flag source review
+        if: steps.monitor.outcome != 'success'
+        run: exit 1
