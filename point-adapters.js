@@ -17,7 +17,7 @@ export function normalizeCommunity(s,n,b){
  return {id:s.state+':osm:'+n.id,state:s.state,route:typeof t['road:ref']==='string'?t['road:ref']:'Route not established',marker,lat:n.lat,lon:n.lon,kind:s.kind,source:'https://www.openstreetmap.org/node/'+n.id,color:s.color,community:true,extra:{'Original distance tag':t.distance??null,'Original ref tag':t.ref??null,'Units':t['distance:unit']??'Not established; original tag preserved','Publisher':'OpenStreetMap contributors (ODbL)','OSM node ID':n.id}};
 }
 export async function readJSON(url,signal,fetcher=fetch){
- const r=await fetcher(url,{signal,credentials:'omit',redirect:'error'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.error||j.remark)throw Error(j.error?.message||j.remark||'Data service error');return j;
+ const r=await fetcher(url,{signal:signal?AbortSignal.any([signal,AbortSignal.timeout(25000)]):AbortSignal.timeout(25000),credentials:'omit',redirect:'error'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();if(j.error||j.remark)throw Error(j.error?.message||j.remark||'Data service error');return j;
 }
 export function resolveInventoryMetadata(s,item,meta){
  if(!item||item.type!=='Feature Service'||!/^Mile Markers$/i.test(item.title||''))throw Error('Unexpected inventory item');
@@ -37,7 +37,7 @@ export function viewportParams(s,b,offset=0){
 }
 export function pointRecords(s,f,b){
  if(s.attributeCoordinates){const a=f.attributes||{},lat=a.Latitude,lon=a.Longitude;if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<33||lat>37.1||lon< -104||lon> -94||(b&&(lat<b.south||lat>b.north||lon<b.west||lon>b.east)))return [];f={...f,geometry:{x:lon,y:lat}};}
- return normalizePoints(s,f);
+ return normalizePoints(s,f).filter(p=>!b||(p.lat>=b.south&&p.lat<=b.north&&p.lon>=b.west&&p.lon<=b.east));
 }
 export async function loadCommunity(s,b,signal,fetcher=fetch){
  const j=await readJSON('https://overpass-api.de/api/interpreter?'+new URLSearchParams({data:communityQuery(s.state,b)}),signal,fetcher);if(!Array.isArray(j.elements))throw Error('Unexpected community response');const found=new Map();for(const n of j.elements.slice(0,500)){const p=normalizeCommunity(s,n,b);if(p)found.set(p.id,p);}return {records:[...found.values()],limited:j.elements.length>500};
