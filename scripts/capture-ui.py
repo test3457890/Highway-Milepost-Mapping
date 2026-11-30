@@ -71,7 +71,41 @@ try:
         assert page.locator("#overview").is_visible()
         page.screenshot(path=str(OUT / "06-mobile.png"), full_page=True)
         assert not errors, errors
+        page.set_viewport_size({"width": 1440, "height": 900})
+        page.goto(url + "/navigation.html")
+        assert page.locator("#instruction").inner_text() == "No route selected."
+        page.screenshot(path=str(OUT / "07-route-planner.png"), full_page=True)
+        calls = []
+        def mock_route(req):
+            calls.append(req.request.url)
+            a, b, c = [-112.47, 34.54], [-112.40, 34.56], [-112.32, 34.59]
+            def step(kind, start, end, distance):
+                return {"name":"Synthetic test road","distance":distance,"duration":distance/10,"maneuver":{"type":kind,"location":start,"modifier":"right"},"geometry":{"type":"LineString","coordinates":[start,end]}}
+            req.fulfill(status=200, headers={"Access-Control-Allow-Origin":"*"}, json={"code":"Ok","routes":[{"geometry":{"type":"LineString","coordinates":[a,b,c]},"distance":16000,"duration":1800,"legs":[{"steps":[step("depart",a,b,8000),step("turn",b,c,8000),step("arrive",c,c,0)]}]}]})
+        page.route("https://routing.openstreetmap.de/**", mock_route)
+        page.locator("#start").fill("34.54, -112.47")
+        page.locator("#end").fill("34.59, -112.32")
+        page.locator("#calculate").click()
+        assert not calls
+        page.locator("#consent").check()
+        page.locator("#calculate").click()
+        page.wait_for_function("document.getElementById('instruction').textContent.includes('Depart')")
+        assert len(calls) == 1
+        assert page.locator("#steps tr").count() == 3
+        page.locator("#next").click()
+        assert "Turn right" in page.locator("#instruction").inner_text()
+        page.locator("#previous").click()
+        assert "Depart" in page.locator("#instruction").inner_text()
+        page.locator("#clear").click()
+        assert page.locator("#instruction").inner_text() == "No route selected."
+        assert page.locator("#watch").is_disabled()
+        assert not errors, errors
+        page.unroute("https://routing.openstreetmap.de/**")
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.goto(url + "/navigation.html")
+        page.screenshot(path=str(OUT / "08-mobile-route-planner.png"), full_page=True)
+        assert not errors, errors
         browser.close()
-    print("Browser checks and six actual application screenshots completed.")
+    print("Browser checks and eight actual application screenshots completed.")
 finally:
     server.shutdown()

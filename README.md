@@ -24,7 +24,7 @@ Open Route planning to request a driving route, inspect turn instructions, optio
 
 ## Automatic government source refresh
 
-Weekly metadata checks track government source availability, provider edit dates and schema changes. Map queries retrieve current published records on demand. [Status report](docs/government-dataset-status.json) · [First live validation results](docs/live-validation-results.md). No raw dataset redistribution or automatic unreviewed schema changes.
+Weekly metadata checks track government source availability, provider edit dates and schema changes. Map queries retrieve current published records on demand; an opt-in 15-minute refresh can refresh the successfully loaded government viewport while the map is visible. [Status report](docs/government-dataset-status.json) · [First live validation results](docs/live-validation-results.md). No raw dataset redistribution or automatic unreviewed schema changes.
 
 ## Coverage
 
