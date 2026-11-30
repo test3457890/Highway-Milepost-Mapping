@@ -1,10 +1,43 @@
-import {sources,normalizePoints} from './data.js';
+import {sources} from './data.js';
 import {stateRegistry,federalSource,normalizeSegment} from './national.js';
 import {resolveSource,pointRecords,loadCommunity,referenceSource,communityJurisdictions} from './point-adapters.js';
 import {agencyRoadSources,normalizeAgencyRoad} from './agency-roads.js';
+import {sampleBounds,sampleParams,summarize} from './live-validation-core.js';
 import {writeFile} from 'node:fs/promises';
-const read=async (url)=>{const res=await fetch(url,{signal:AbortSignal.timeout(20000),redirect:'error'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(data.error)throw Error(data.error.message||'ArcGIS error');return data;};
-const jobs=[...agencyRoadSources.map(s=>({s,type:'agency-road'})),...sources.map(s=>({s,type:'state'})),...stateRegistry.map(r=>({s:federalSource(r.code,'all'),type:'federal'}))];
-const results=[];for(const {s:config,type} of jobs){let s=config;let result={state:s.state,type,source:s.url,status:'failed'};try{s=await resolveSource(s,AbortSignal.timeout(20000));result.source=s.url;const meta=await read(s.url+'?f=json');const fields=new Set((meta.fields||[]).map(f=>f.name.toLowerCase()));const missing=s.fields.split(',').filter(f=>!fields.has(f.toLowerCase()));if(missing.length)throw Error('Missing fields '+missing.join(','));if(!(meta.capabilities||'').toLowerCase().includes('query'))throw Error('Query capability not advertised');const geometry=s.line?'esriGeometryPolyline':s.geometry==='multipoint'?'esriGeometryMultipoint':'esriGeometryPoint';if(meta.geometryType!==geometry)throw Error('Unexpected geometry '+meta.geometryType);const q=new URLSearchParams({f:'json',where:s.where,outFields:s.fields,returnGeometry:s.attributeCoordinates?'false':'true',outSR:'4326',returnZ:'false',returnM:'false',resultRecordCount:'5',orderByFields:(s.oid||'OBJECTID')+' ASC'});if(s.noPage){q.delete('orderByFields');q.delete('resultRecordCount');}const body=await read(s.url+'/query?'+q);const normalized=(body.features||[]).flatMap(f=>s.line?[s.supplemental?normalizeAgencyRoad(s,f):normalizeSegment(s,f)].filter(Boolean):pointRecords(s,f));result={...result,status:normalized.length?'sample-passed':'no-valid-sample',sampleCount:body.features?.length||0,validCount:normalized.length,checkedAt:new Date().toISOString()};}catch(e){result.error=e.message;}results.push(result);console.log(result.state,result.type,result.status,result.error||'');await new Promise(r=>setTimeout(r,200));}
-for(const code of communityJurisdictions){const s=referenceSource(code);const [lat,lon]=s.center;try{const q=await loadCommunity(s,{south:lat-.1,north:lat+.1,west:lon-.1,east:lon+.1},AbortSignal.timeout(25000));results.push({state:code,type:'community',source:s.url,status:q.records.length?'sample-passed':'no-valid-sample',validCount:q.records.length,checkedAt:new Date().toISOString()});}catch(e){results.push({state:code,type:'community',source:s.url,status:'failed',error:e.message});}await new Promise(r=>setTimeout(r,1500));}
-await writeFile('live-validation.json',JSON.stringify({checkedAt:new Date().toISOString(),results},null,2)+'\n');if(results.some(r=>r.status!=='sample-passed'))process.exitCode=1;
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const read=async(url,timeout=25000)=>{const res=await fetch(url,{signal:AbortSignal.timeout(timeout),redirect:'error',headers:{Accept:'application/json','User-Agent':'HighwayMilepostMapping/0.7 (https://github.com/test3457890/Highway-Milepost-Mapping)'}});if(!res.ok)throw Error('HTTP '+res.status);const j=await res.json();if(j.error)throw Error([j.error.message,...(j.error.details||[])].join(' ').slice(0,400));return j;};
+const jobs=[...agencyRoadSources.map(s=>({s,type:'agency-road'})),...sources.map(s=>({s,type:'state'})),...stateRegistry.map(r=>({s:federalSource(r.code,'all'),type:'federal'}))],metadata=new Map(),results=[];
+for(const {s:config,type} of jobs){
+ let s=config,result={state:s.state,type,source:s.url,status:'failed',attempts:[]};
+ try{
+  s=await resolveSource(s,AbortSignal.timeout(25000));result.source=s.url;
+  let meta=metadata.get(s.url);if(!meta){meta=await read(s.url+'?f=json');metadata.set(s.url,meta);}
+  const fields=new Set((meta.fields||[]).map(f=>f.name.toLowerCase())),missing=s.fields.split(',').filter(f=>!fields.has(f.toLowerCase()));
+  if(missing.length)throw Error('Missing fields '+missing.join(','));
+  if(!String(meta.capabilities||'').toLowerCase().includes('query'))throw Error('Query capability not advertised');
+  const geometry=s.line?'esriGeometryPolyline':s.geometry==='multipoint'?'esriGeometryMultipoint':'esriGeometryPoint';
+  if(meta.geometryType!==geometry)throw Error('Unexpected geometry '+meta.geometryType);
+  for(const b of [sampleBounds(s),sampleBounds(s,.35),null]){
+   try{
+    const q=sampleParams(s,b,12);const url=s.url+'/query?'+q;
+    const body=await read(url,b?25000:40000);
+    if(!Array.isArray(body.features))throw Error('Missing feature array');
+    if(!s.attributeCoordinates&&body.spatialReference&&![4326].includes(body.spatialReference.latestWkid??body.spatialReference.wkid))throw Error('Response coordinate system is not WGS84');
+    const valid=body.features.flatMap(f=>s.line?[s.supplemental?normalizeAgencyRoad(s,f):normalizeSegment(s,f)].filter(Boolean):pointRecords(s,f,b??undefined));
+    result.attempts.push({bounds:b,sampleCount:body.features.length,validCount:valid.length,query:url});
+    result.status=valid.length?'sample-passed':'no-valid-sample';result.sampleCount=body.features.length;result.validCount=valid.length;
+    if(valid.length){result.evidence=valid.slice(0,2).map(p=>({id:p.id,route:p.route,marker:p.marker,coordinate:p.paths?p.paths[0][0].slice().reverse():[p.lon,p.lat],source:p.source}));delete result.error;break;}
+   }catch(e){result.attempts.push({bounds:b,error:e.message});result.error=e.message;if(/HTTP (401|403|406|429)/.test(e.message))break;}
+   await delay(1000);
+  }
+ }catch(e){result.error=e.message;}
+ result.checkedAt=new Date().toISOString();results.push(result);console.log(result.state,result.type,result.status,result.error||'');await delay(300);
+}
+// Small, identified Overpass queries only. Do not bypass rejection/rate limiting.
+let refused=false;
+for(const code of communityJurisdictions){
+ const s=referenceSource(code),b=sampleBounds(s,.4),result={state:code,type:'community',source:s.url,checkedAt:new Date().toISOString(),status:'failed'};
+ try{if(refused)throw Error('Skipped after provider refused earlier request; no bypass attempted');const q=await loadCommunity(s,b,AbortSignal.timeout(25000));result.status=q.records.length?'sample-passed':'no-valid-sample';result.validCount=q.records.length;result.bounds=b;result.evidence=q.records.slice(0,2).map(p=>({id:p.id,route:p.route,marker:p.marker,coordinate:[p.lon,p.lat],source:p.source}));}
+ catch(e){result.error=e.message;if(/HTTP (401|403|406|429)/.test(e.message))refused=true;}results.push(result);console.log(code,result.type,result.status,result.error||'');await delay(1500);
+}
+const summary=summarize(results);await writeFile('live-validation.json',JSON.stringify({checkedAt:new Date().toISOString(),summary,scope:'Live sample evidence only; not complete coverage or field verified coordinates',results},null,2)+'\n');console.log('RESULT_SUMMARY '+JSON.stringify(summary));if(summary.passed!==summary.total)process.exitCode=1;

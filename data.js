@@ -314,7 +314,7 @@ export const sources = [
     "route": "ReferencePostRoute",
     "marker": "ReferencePost",
     "fields": "OBJECTID,ReferencePostRoute,ReferencePost,RouteID,Measure,ReferenceDirection,ReferenceMarkerType,LRSToDate",
-    "where": "1=1",
+    "where": "ReferencePostRoute IS NOT NULL AND ReferencePost IS NOT NULL",
     "center": [
       39.05,
       -95.67
@@ -398,8 +398,8 @@ export const sources = [
     "url": "https://maps.roads.maryland.gov/arcgis/rest/services/Milepoints/MilepointsVW_Maryland_MDOTSHA/FeatureServer/0",
     "route": "ROUTE_ID",
     "marker": "STATE_MP",
-    "fields": "OBJECTID,ROUTE_ID,STATE_MP,COUNTY,ID_MP,ROAD_NAME,MP_DIRECTION",
-    "where": "1=1",
+    "fields": "OBJECTID,ROUTE_ID,STATE_MP,COUNTY,ID_MP,ROAD_NAME,MP_DIRECTION,LATITUDE,LONGITUDE",
+    "where": "ROUTE_ID IS NOT NULL AND STATE_MP IS NOT NULL AND LATITUDE IS NOT NULL AND LONGITUDE IS NOT NULL",
     "center": [
       38.98,
       -76.49
@@ -407,10 +407,17 @@ export const sources = [
     "zoom": 12,
     "minZoom": 11,
     "color": "#a65a16",
-    "kind": "Calibrated tenth-mile points; historical data, not sign inventory",
+    "kind": "Official 2018 calibrated tenth-mile reference points, using published WGS84 latitude/longitude attributes; not physical signs",
     "oid": "OBJECTID",
     "geometry": "point",
-    "metadataReviewed": "2026-11-29"
+    "metadataReviewed": "2026-11-29",
+    "attributeCoordinates": true,
+    "coordinateBounds": {
+      "south": 37.8,
+      "north": 39.8,
+      "west": -79.6,
+      "east": -74.9
+    }
   },
   {
     "state": "MI",
@@ -437,10 +444,10 @@ export const sources = [
     "state": "MN",
     "name": "Minnesota",
     "authority": "Minnesota DOT",
-    "url": "https://dotapp9.dot.state.mn.us/egis12/rest/services/OLM/mndot_geodetic_agol_basemap_lyrs/MapServer/1",
+    "url": "https://dotapp9.dot.state.mn.us/egis12/rest/services/BASEMAP/mndot_commonlayers2/MapServer/8",
     "route": "ROUTE_ID",
     "marker": "REFERENCE_POST",
-    "fields": "OBJECTID,ROUTE_ID,REFERENCE_POST,STATUS,MEASURE,OFFSET",
+    "fields": "OBJECTID,ROUTE_ID,REFERENCE_POST,STATUS,MEASURE,OFFSET,STATUS_DESC",
     "where": "1=1",
     "center": [
       44.95,
@@ -449,7 +456,7 @@ export const sources = [
     "zoom": 12,
     "minZoom": 11,
     "color": "#a65a16",
-    "kind": "Reference posts, physical or theoretical; endpoint returned 502 on direct recheck",
+    "kind": "MnDOT BaseMap reference posts, physical or theoretical; status retained; live service unverified",
     "oid": "OBJECTID",
     "geometry": "point",
     "metadataReviewed": "2026-11-29"
