@@ -10,7 +10,7 @@ The startup view shows geographic boundaries of all 51 jurisdictions with Alaska
 
 ## Release preparation
 
-[Authentic browser captures](docs/screenshots/README.md) · [Verification run](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46326855473) · [Preview release](https://github.com/test3457890/Highway-Milepost-Mapping/releases/tag/v0.6.0-rc.1) (publication workflow).
+[Authentic browser captures](docs/screenshots/README.md) · [Verification run](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46326855473) · [Offline ZIP and screenshots artifact](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46326855473/artifacts/15335698262). The preview-release API returned 403; a repository owner must publish it manually.
 
 [Release readiness, security, and licensing review](docs/release-readiness.md). Maine, Mississippi and D.C. also have separate official roadway-geometry adapters; these are not sign inventories. Run `python scripts/package-offline.py` to build a checksum-verified boundary-viewer ZIP. No offline street tiles or bulk mileposts are included.
 
