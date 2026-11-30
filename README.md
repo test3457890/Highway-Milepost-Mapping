@@ -1,6 +1,6 @@
 # Highway Milepost Mapping
 
-Development preview 0.6.0-rc.1. Independent transportation GIS research application; not affiliated with transportation agencies. Not for operational navigation or emergency dispatch.
+Development preview 0.7.0-dev. Independent transportation GIS research application; not affiliated with transportation agencies. Not for operational navigation or emergency dispatch.
 
 ## Run
 
@@ -13,6 +13,10 @@ The startup view shows geographic boundaries of all 51 jurisdictions with Alaska
 [Authentic browser captures](docs/screenshots/README.md) · [Verification run](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46326855473) · [Offline ZIP and screenshots artifact](https://github.com/test3457890/Highway-Milepost-Mapping/actions/runs/46326855473/artifacts/15335698262). The preview-release API returned 403; a repository owner must publish it manually.
 
 [Release readiness, security, and licensing review](docs/release-readiness.md). Maine, Mississippi and D.C. also have separate official roadway-geometry adapters; these are not sign inventories. Run `python scripts/package-offline.py` to build a checksum-verified boundary-viewer ZIP. No offline street tiles or bulk mileposts are included.
+
+## Experimental route planning
+
+Open Route planning to request a driving route, inspect turn instructions, optionally compare GPS position locally and read a selected instruction aloud. Explicit consent is required because the FOSSGIS public service logs route coordinates. Manual instruction progression only; no live traffic, automatic rerouting or road-matched guidance. See [OSRM service policy](https://routing.openstreetmap.de/about.html). Not for use while driving.
 
 ## Coverage
 

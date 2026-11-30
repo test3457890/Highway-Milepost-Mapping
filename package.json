@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node test.mjs",
+    "test": "node test.mjs && node test-routing.mjs",
     "validate:live": "node validate-live.mjs"
   },
-  "version": "0.6.0-rc.1"
+  "version": "0.7.0-dev"
 }
