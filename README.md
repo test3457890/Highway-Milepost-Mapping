@@ -1,5 +1,7 @@
 # Highway Milepost Mapping
 
+[Update history and changelog](CHANGELOG.md)
+
 Development preview 0.7.0-dev. Independent transportation GIS research application; not affiliated with transportation agencies. Not for operational navigation or emergency dispatch.
 
 ## Run
