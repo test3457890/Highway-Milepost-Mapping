@@ -31,11 +31,11 @@
 
 - Branch: `feat/source-comparison-and-research-exports`
 - Baseline `main` SHA: `253101a13e5779a7858f984f10de28f01207a892`
-- Feature commit SHA: pending commit.
+- Feature commit SHA: `d44854322bcc71aa9a1dad152fcc3dc24411a04d`
 
 ## Pull request link
 
-- Pending Draft PR creation after push.
+- https://github.com/test3457890/Highway-Milepost-Mapping/pull/3 (Draft PR #3)
 
 ## Tests performed and actual results
 
