@@ -8,6 +8,7 @@ import {referenceSource,resolveSource,viewportParams,pointRecords,loadCommunity}
 import {routeQuery,shareText,nearestLoaded} from './search.js';
 
 import {loadLeaflet} from './map-assets.js';
+import {compareJurisdictionSources,buildOfflineSampleExport} from './source-comparison.js';
 
 const $ = id => document.getElementById(id);
 let map=null,markers=null,leafletPromise=null,viewRequest=0;
@@ -41,9 +42,36 @@ function setSource(move=true) {
   $('sourceLink').textContent=s?(s.community?'Community tagging documentation':'Source metadata'):researchLeads[state.code]?'Research lead (not integrated)':'';
   if(s) $('sourceLink').href=s.url; else if(researchLeads[state.code]) $('sourceLink').href=researchLeads[state.code][0]; else $('sourceLink').removeAttribute('href');
   $('load').disabled=!s;
+  renderSourceComparison(state.code);
   if(move&&map&&!$('map').hidden) map.setView(s?s.center:state.center,Math.max(s?.zoom??12,s?.minZoom??11),{animate:false});
   status(s?'Source selected. Open the road map or load visible references.':'State point coverage pending. Federal layer is configured for this jurisdiction.');
 }
+function renderSourceComparison(code){
+  const box=$('sourceComparison'); if(!box) return;
+  const info=compareJurisdictionSources(code);
+  box.replaceChildren();
+  for(const t of info.tiers){
+    const p=document.createElement('p');
+    const year=t.datasetYear?` (${t.datasetYear})`:'';
+    const reviewed=t.metadataReviewed?`, reviewed ${t.metadataReviewed}`:'';
+    p.textContent=`${t.referenceType}: ${t.authority}${year}${reviewed}. ${t.uncertaintyNote}`;
+    box.append(p);
+  }
+}
+if($('exportSample')) $('exportSample').addEventListener('click',()=>{
+  const code=$('state').value;
+  const payload=buildOfflineSampleExport(code);
+  const blob=new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`highway-sample-${code.toLowerCase()}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status(`Synthetic offline sample exported for ${code} (not live records or navigation data).`);
+});
 function showDetail(p) {
   selectedRecord=p; if(document.documentElement.dataset.mode==='essential'){$('mode-select').value='professional';document.documentElement.dataset.mode='professional';}document.documentElement.dataset.inspector='visible';
   const box=$('detail');box.replaceChildren();
