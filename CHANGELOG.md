@@ -4,6 +4,10 @@ Development milestones; published releases and operational reliability are separ
 
 This record summarizes verified repository development milestones, not necessarily published software releases. Dates follow GitHub commit records. Future entries should distinguish released versions from unreleased work and describe features, fixes, security and known limitations as applicable.
 
+## Unreleased (2026-12-28)
+
+- Added `Start-Here.html`, a one-button page that opens the offline viewer from an extracted ZIP.
+
 ## Unreleased (2026-12-26)
 
 - Added `source-comparison.js` (offline, zero network calls) distinguishing federal measured HPMS 2024 ranges, state/agency point or road inventories, and community OpenStreetMap milestones with dates/uncertainty, plus a reproducible 51-jurisdiction coverage audit, offline synthetic sample JSON export, and research-only route report formatter.
