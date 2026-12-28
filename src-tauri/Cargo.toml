@@ -6,7 +6,7 @@ edition = "2021"
 name = "highway_milepost_mapping_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 [build-dependencies]
-tauri-build = { version = "=2.7.6", features = [] }
+tauri-build = { version = "=2.8.1", features = [] }
 [dependencies]
 tauri = { version = "=2.12.7", features = [] }
 [profile.release]
