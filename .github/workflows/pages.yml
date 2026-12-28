@@ -1,9 +1,6 @@
 name: Publish validated research preview
+# Manual only: it publishes one fixed, already tested version, so an edit to this file must not run it.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read

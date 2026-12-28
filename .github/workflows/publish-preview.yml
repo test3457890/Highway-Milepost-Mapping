@@ -1,9 +1,6 @@
 name: Publish captured research preview
+# Manual only: it publishes one fixed, already tested version, so an edit to this file must not run it.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/publish-preview.yml'
   workflow_dispatch:
 permissions:
   contents: read
