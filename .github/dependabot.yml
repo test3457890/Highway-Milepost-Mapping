@@ -1,0 +1,23 @@
+# Monthly grouped updates. Security fixes are proposed as soon as they are available.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    # The Tauri packages must move together with a desktop build that CI does not run.
+    open-pull-requests-limit: 0
+  - package-ecosystem: cargo
+    directory: "/src-tauri"
+    schedule:
+      interval: monthly
+    # The Tauri packages must move together with a desktop build that CI does not run.
+    open-pull-requests-limit: 0
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
